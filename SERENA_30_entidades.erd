@@ -1,0 +1,2597 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 570.9687,
+    "originY": 379.166,
+    "zoomLevel": 0.16,
+    "show": 485,
+    "database": 2,
+    "databaseName": "SERENA",
+    "canvasType": "ERD",
+    "language": 4096,
+    "tableNameCase": 8,
+    "columnNameCase": 8,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": 200,
+    "lockSettings": 0
+  },
+  "doc": {
+    "tableIds": [
+      "7d24d5614d71ddf4bd6c",
+      "cbde02f6eac9fe6bc825",
+      "ac6a2a39919e561b038f",
+      "5c88c612860eb5309c20",
+      "01096ab282cf842602a9",
+      "16be9dfafc4fe2ff93b4",
+      "a5c484ef0f5b43f186c8",
+      "475befbc9f0dfc06f722",
+      "f742020573a31c388dd8",
+      "69930682798355229228",
+      "dc09832d12972ab4a616",
+      "c9c75ac0aa159c307116",
+      "73f9e3719a07a02aafa1",
+      "2535380185cb71d5079d",
+      "dd09e2c8e88ad564ae69",
+      "e03f0d775a9b9b27bb7c",
+      "714d9708375f2eefbfd5",
+      "beceec127eac4744889a",
+      "c4374e0132ae378cc96e",
+      "d20d14b5ff2080cbea77",
+      "3e97f52631013c04a541",
+      "a290f27f405b0acf35c8",
+      "e4bc39d2988dcc0ee957",
+      "874c4acc119d35329352",
+      "f2e4c9432711a9783a24",
+      "7fbb32e6eb6fbb82aff2",
+      "30ffcf3586ccd3cf3da8",
+      "cb38cfa086e82c24073b",
+      "0106cb92706c7a63686e",
+      "ce50d7f91d0e95606ee4"
+    ],
+    "relationshipIds": [
+      "1fa8fb7eca25a6ce1d8d",
+      "b3c54472d529d77e8627",
+      "b2284fb8b9dc8226c3e5",
+      "f17057d24363e6857b4d",
+      "2cdfae0083a9147bfd9d",
+      "820387cd37da37add98c",
+      "f073e22a6647439850d9",
+      "ad48b31e3b974d7eb8c2",
+      "21edfc875ffce2ea37e0",
+      "e55594474516ee0c3b23",
+      "7501069d510024c252b3",
+      "f520b8ba7cf0a01bffcb",
+      "9f46d99f641f7ed599d0",
+      "4afc2231fbc9de528910",
+      "29dfba54dd4850ce1c11",
+      "4b8763d5f6eed3254e1d",
+      "1c0fbf99f9b370bcbf3c",
+      "dcaacf91f46562685d8a",
+      "336510776f359001c426",
+      "1af773f92e36156b0cc0",
+      "44d27860c170fe161c44",
+      "b9b11e16254417332e0d",
+      "be5e5fc311f8a49771cd",
+      "199b78e675be938e22b9",
+      "f2273b2ec07266d839a0",
+      "b14c856ff99501e49862",
+      "612a83cd0f72cc400a20",
+      "5026de42a26189822c68",
+      "da293bd7263b27e70cbb",
+      "0060f1cad28767df07d3",
+      "09a797e3c46d4fbc5530",
+      "6d84519159509d5f4152",
+      "b379a8e894051819b031",
+      "4f2c4ba1d7269262ce04",
+      "e28d44fb3f0796936b24",
+      "8fa45cfe9014034631f4"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "0106cb92706c7a63686e": {
+        "id": "0106cb92706c7a63686e",
+        "name": "preferencia_notificacion",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "da8d2c9c86ab93fcacf1",
+          "d33501b9f4486e46ffd5",
+          "25e9c2141f752c8b407e",
+          "19b317fd2c233dc2d4a0",
+          "bef9eeda50a8a374bb08",
+          "fa09bc2ce3f12d6bc7f7"
+        ],
+        "ui": {
+          "x": 1120.4508,
+          "y": 2335.9104,
+          "color": "#DBEAFE"
+        }
+      },
+      "01096ab282cf842602a9": {
+        "id": "01096ab282cf842602a9",
+        "name": "vinculo_terapeutico",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "13e4d9c4f68648e5deea",
+          "34256673e794f7a47e1a",
+          "72f9f4a5faa9e0485cd3",
+          "dad72bf11f4ddd02e888",
+          "1625046702d05d660346",
+          "17d7769c9dbc921ded4d",
+          "dc6768a89a25fda476d3"
+        ],
+        "ui": {
+          "x": 2077.2732,
+          "y": -1268.6367,
+          "color": "#F1F5F9"
+        }
+      },
+      "16be9dfafc4fe2ff93b4": {
+        "id": "16be9dfafc4fe2ff93b4",
+        "name": "sesion_terapeutica",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "c0202f68829a86798bcc",
+          "908767832367cb6a88cb",
+          "0610518d523caf2d7fc9",
+          "85a8f3082e3009e12aa9",
+          "803a203633dc5d16ffbe",
+          "b7f3c4c827762412019e",
+          "d6780c7e87afb4a84cf2"
+        ],
+        "ui": {
+          "x": 3271.8178,
+          "y": -61.8175,
+          "color": "#F1F5F9"
+        }
+      },
+      "2535380185cb71d5079d": {
+        "id": "2535380185cb71d5079d",
+        "name": "alerta_riesgo",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "e3c636588f6708b5cdb1",
+          "4b1c8c321a9dc1643351",
+          "21ff17f7c23a2ebb1542",
+          "2e8fa77fe9c6ae863d78",
+          "96abfdd4c054c52141bf",
+          "5b775429f225ebc6809e",
+          "c7a2c3b58268c7a74806",
+          "445fa144580225edf2fd"
+        ],
+        "ui": {
+          "x": 223.1814,
+          "y": 963.1826,
+          "color": "#F1F5F9"
+        }
+      },
+      "30ffcf3586ccd3cf3da8": {
+        "id": "30ffcf3586ccd3cf3da8",
+        "name": "ejecucion_tarea",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "32995254198e58f8a2ef",
+          "4699804b2d780cca5c4f",
+          "d76066559f750d3dcdbf",
+          "e137bf71a039fa03c9ed",
+          "aa7f5267ae0012125c82",
+          "181022616381535a3166"
+        ],
+        "ui": {
+          "x": 724.5447,
+          "y": 2597.2742,
+          "color": "#DBEAFE"
+        }
+      },
+      "3e97f52631013c04a541": {
+        "id": "3e97f52631013c04a541",
+        "name": "contacto_emergencia",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "992a867df977c949d3cf",
+          "dee049138ff3bf6cc110",
+          "b28bd462b94363c060c9",
+          "44ad67f2dab8cafc7afa",
+          "a2c938e642eea9bee105",
+          "7ea0800b4c0de04e474f"
+        ],
+        "ui": {
+          "x": 785.9091,
+          "y": 1613.1815,
+          "color": "#DBEAFE"
+        }
+      },
+      "475befbc9f0dfc06f722": {
+        "id": "475befbc9f0dfc06f722",
+        "name": "registro_emocional",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "6af6e56456fb02874619",
+          "ec908a55aa699c58f156",
+          "38d74b7efffa48fe7e4c",
+          "2647751efb95494eaec3",
+          "ad62892760411acec4a2",
+          "85596f67dbf7633967c2",
+          "7c3f80e28f42edb37dd8",
+          "e29d148f27f30ec7f349"
+        ],
+        "ui": {
+          "x": 102.7253,
+          "y": 458.6363,
+          "color": "#F1F5F9"
+        }
+      },
+      "5c88c612860eb5309c20": {
+        "id": "5c88c612860eb5309c20",
+        "name": "especialista",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "955dbc8c2ffeecd399b2",
+          "5b897f7762eb35ab1b8f",
+          "4af6b05c623275486024",
+          "5d9c88e48543637cdc44",
+          "f9f8907a2bc740f964a0",
+          "30c32101a8bf8f8deeac"
+        ],
+        "ui": {
+          "x": 1644.0914,
+          "y": 138.1802,
+          "color": "#F1F5F9"
+        }
+      },
+      "69930682798355229228": {
+        "id": "69930682798355229228",
+        "name": "registro_disparador",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "b7e81371be4ea9b0ba37",
+          "dd1f991a8212c2da47a3"
+        ],
+        "ui": {
+          "x": 1360,
+          "y": 520,
+          "color": "#F1F5F9"
+        }
+      },
+      "714d9708375f2eefbfd5": {
+        "id": "714d9708375f2eefbfd5",
+        "name": "recomendacion_recurso",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "32420b2d257f5f38063a",
+          "9123e43fe9dd9f02b8a4",
+          "0d70e8c0beb13cd44af2",
+          "bf891e5265ff90b5090b",
+          "884d7ac82f471f580c15",
+          "528242cea3f0d65ce757",
+          "9e82c2a5b8b6d95a13d0"
+        ],
+        "ui": {
+          "x": 3102.2735,
+          "y": 1210.9089,
+          "color": "#F1F5F9"
+        }
+      },
+      "73f9e3719a07a02aafa1": {
+        "id": "73f9e3719a07a02aafa1",
+        "name": "analisis_ia",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "a191fd27722d56abf5ea",
+          "a450e09127daf3cb6565",
+          "7e04d498fe8ac22ed817",
+          "bce682828c9a4835e98c",
+          "712eb24170a0b942ea2e",
+          "1d164913eb2c973cfccd",
+          "d15dbe6687f0fcd6096b",
+          "242b48ef1ff8085d8569",
+          "f547c960c8e7b7bb1cda",
+          "f9511b35b4b1aea30f6e"
+        ],
+        "ui": {
+          "x": -985.0032,
+          "y": 745.0001,
+          "color": "#F1F5F9"
+        }
+      },
+      "7d24d5614d71ddf4bd6c": {
+        "id": "7d24d5614d71ddf4bd6c",
+        "name": "rol",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "8a532b5ec1c4bc015f89",
+          "4a780c43eba0a0062590",
+          "ecca42c5d213c1cd46e8"
+        ],
+        "ui": {
+          "x": -860.0003,
+          "y": -202.7276,
+          "color": "#F1F5F9"
+        }
+      },
+      "7fbb32e6eb6fbb82aff2": {
+        "id": "7fbb32e6eb6fbb82aff2",
+        "name": "avance_objetivo",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "7601458fbf1558cdf9fa",
+          "39105858357711488fad",
+          "d355235197d50efdd41a",
+          "88e021d020b4694fb39a",
+          "80287f09eb1759ff0123"
+        ],
+        "ui": {
+          "x": -97.2735,
+          "y": 2590.4561,
+          "color": "#DBEAFE"
+        }
+      },
+      "874c4acc119d35329352": {
+        "id": "874c4acc119d35329352",
+        "name": "intervencion_alerta",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "1cce4c7bbb31738bfe27",
+          "26d4313263d4e87a062d",
+          "dabc01ff760799c52ed5",
+          "71cb24fed17d782bd0d4",
+          "84bbf1ddf2c04f1da226",
+          "334f516a9db7eaebd829"
+        ],
+        "ui": {
+          "x": 2780.9101,
+          "y": 2010.9101,
+          "color": "#DBEAFE"
+        }
+      },
+      "a290f27f405b0acf35c8": {
+        "id": "a290f27f405b0acf35c8",
+        "name": "plan_seguridad",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "1104595eb96ca35ca22b",
+          "2a54c955a0a917fb54d4",
+          "108345011b72de3bbc37",
+          "9f025d8743b01fdb7386",
+          "04d8a0e936789236672e"
+        ],
+        "ui": {
+          "x": 1291.818,
+          "y": 1531.3641,
+          "color": "#DBEAFE"
+        }
+      },
+      "a5c484ef0f5b43f186c8": {
+        "id": "a5c484ef0f5b43f186c8",
+        "name": "emocion",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "1f2ba3fb6a0d255fa473",
+          "2965909438298d4a4fbf",
+          "0120d02642baf5399d99",
+          "b9319abf00d2d72020a1"
+        ],
+        "ui": {
+          "x": -964.5462,
+          "y": 317.7268,
+          "color": "#F1F5F9"
+        }
+      },
+      "ac6a2a39919e561b038f": {
+        "id": "ac6a2a39919e561b038f",
+        "name": "paciente",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "ad375672c22e9e44f7ae",
+          "0626ab1b824e624648eb",
+          "a9c6e15534d29ef1c437",
+          "376ec631c0a4d45af844",
+          "6652745ee194542ca9df",
+          "f69718cf447682453d35",
+          "aaead01308d31b5da1f8"
+        ],
+        "ui": {
+          "x": 1383.6365,
+          "y": -598.1807,
+          "color": "#F1F5F9"
+        }
+      },
+      "beceec127eac4744889a": {
+        "id": "beceec127eac4744889a",
+        "name": "consentimiento_datos",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "7bc836d74ff9f57c5d4d",
+          "6265c35c72529366869e",
+          "a71d6384999229d8e149",
+          "2441785c56b1f68fd8d6",
+          "2a631ec5c86287f5e71d",
+          "d2b4e1ef513617ee7d3f"
+        ],
+        "ui": {
+          "x": 2815.0018,
+          "y": 1595.0013,
+          "color": "#F1F5F9"
+        }
+      },
+      "c4374e0132ae378cc96e": {
+        "id": "c4374e0132ae378cc96e",
+        "name": "plan_terapeutico",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "22877f3df54b0d01fedf",
+          "85dc4e880273fb2b8155",
+          "c8ec2eae19c8ccf570d7",
+          "7014e381f1b77e01012f",
+          "eea714735e56a9adc18f",
+          "1078921f3e5bbb0440fc"
+        ],
+        "ui": {
+          "x": -960.0002,
+          "y": 1604.0915,
+          "color": "#F1F5F9"
+        }
+      },
+      "c9c75ac0aa159c307116": {
+        "id": "c9c75ac0aa159c307116",
+        "name": "tarea_terapeutica",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "014d8e97a458d9ca22c4",
+          "247b089d9af99fe76482",
+          "1097045d6393eedcf974",
+          "19363ed1104d15990a7c",
+          "e72fb7c553163d2061e9",
+          "6ece206a9ba1800e58cd",
+          "c121e21de8993cda7136",
+          "e9aee985a37b4a6859c7",
+          "669245b0969bd65d66d9"
+        ],
+        "ui": {
+          "x": 3158.1821,
+          "y": 560.9096,
+          "color": "#F1F5F9"
+        }
+      },
+      "cb38cfa086e82c24073b": {
+        "id": "cb38cfa086e82c24073b",
+        "name": "uso_recurso",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "d16ec284b9697747196f",
+          "490daf6543ba4da505ce",
+          "0d4375491c1fe432413f",
+          "2964a260be928b7fcef9",
+          "28429fd1def6c24eca26",
+          "350e5e3e491133367764"
+        ],
+        "ui": {
+          "x": 1359.9988,
+          "y": 2006.3641,
+          "color": "#DBEAFE"
+        }
+      },
+      "cbde02f6eac9fe6bc825": {
+        "id": "cbde02f6eac9fe6bc825",
+        "name": "usuario",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "af91b414be5adfea201e",
+          "8080b4c963d75aafce1f",
+          "baeed2dedd7ac22eeb98",
+          "75ad9af5cfe030874cd2",
+          "54d3c15fb64bec5ed189",
+          "607f68fecf73b4f5756b",
+          "3eeb1525f11b97fbb7ca",
+          "40e05ea9dc1e91703344",
+          "45c69b3db42e402dff2c"
+        ],
+        "ui": {
+          "x": 168.6365,
+          "y": -1034.5455,
+          "color": "#F1F5F9"
+        }
+      },
+      "ce50d7f91d0e95606ee4": {
+        "id": "ce50d7f91d0e95606ee4",
+        "name": "auditoria_acceso",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "46550866a23800d9541c",
+          "657d3703d19233307f4d",
+          "d6324f5e02f5398c41b8",
+          "e966355854c861e7f859",
+          "47446545fd65af60a239",
+          "cda21d1faab59bdfee0f"
+        ],
+        "ui": {
+          "x": 2799.0928,
+          "y": 2547.2734,
+          "color": "#DBEAFE"
+        }
+      },
+      "d20d14b5ff2080cbea77": {
+        "id": "d20d14b5ff2080cbea77",
+        "name": "objetivo_terapeutico",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "d32812b751b885df0d99",
+          "e797230528288dfc2a57",
+          "1c87f7b61d93bb1d4fe3",
+          "e9022002f2e2b5674f91",
+          "b2ccffc76ec94fdd74f9",
+          "4d1d8dbebcd4d733da8f"
+        ],
+        "ui": {
+          "x": 41.3651,
+          "y": 1938.1825,
+          "color": "#F1F5F9"
+        }
+      },
+      "dc09832d12972ab4a616": {
+        "id": "dc09832d12972ab4a616",
+        "name": "habito_diario",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "f2094a0f825b4843473c",
+          "55351c5848cee8c5765d",
+          "1dfcbfc26546ab3d0d05",
+          "0b52e20e4c42768621ed",
+          "f5dc07b1b63ad6abbd9f",
+          "c0bd5056245521766576",
+          "b5e7b41b7a314842aadf"
+        ],
+        "ui": {
+          "x": 1747.7266,
+          "y": 597.2729,
+          "color": "#F1F5F9"
+        }
+      },
+      "dd09e2c8e88ad564ae69": {
+        "id": "dd09e2c8e88ad564ae69",
+        "name": "notificacion",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "74058d02abf465295f62",
+          "a7f43a3251541006aed2",
+          "bf295f51258c72cd0381",
+          "d6024be652dd9bf32081",
+          "45f120473cb3f1d0c078",
+          "a9635d25ff7592303f6b"
+        ],
+        "ui": {
+          "x": -80.0007,
+          "y": 1324.5462,
+          "color": "#F1F5F9"
+        }
+      },
+      "e03f0d775a9b9b27bb7c": {
+        "id": "e03f0d775a9b9b27bb7c",
+        "name": "recurso_apoyo",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "4ebf64a6cffa2e101043",
+          "dca77f3ce8b4fb88606c",
+          "5418b947608df024ca09",
+          "a207ab5860f1ade9757d",
+          "6b124a260ecc51ccb339",
+          "6e7196dd0ddb6fa66e97"
+        ],
+        "ui": {
+          "x": 1114.5439,
+          "y": 1042.7278,
+          "color": "#F1F5F9"
+        }
+      },
+      "e4bc39d2988dcc0ee957": {
+        "id": "e4bc39d2988dcc0ee957",
+        "name": "evento_crisis",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "d959fd79e9ee7e9b2350",
+          "dd653038c9962f91153c",
+          "0924663e0f1a6a70ac94",
+          "7596d2aeb0478a8aa7bd",
+          "db2fd454ef93b1b3f5d1",
+          "fda026b6ca98d35c5f84"
+        ],
+        "ui": {
+          "x": 1790.909,
+          "y": 1556.365,
+          "color": "#DBEAFE"
+        }
+      },
+      "f2e4c9432711a9783a24": {
+        "id": "f2e4c9432711a9783a24",
+        "name": "evaluacion_clinica",
+        "comment": "Entidad nueva propuesta para SERENA",
+        "columnIds": [
+          "d60ede46a04b81742755",
+          "081935f837543ef17088",
+          "97168f5e7fec910f0419",
+          "3d42d10af3adc3e66be5",
+          "904ad710e8dc4d068522",
+          "307e7f701759ef12dd3a"
+        ],
+        "ui": {
+          "x": -885.0016,
+          "y": 2517.7293,
+          "color": "#DBEAFE"
+        }
+      },
+      "f742020573a31c388dd8": {
+        "id": "f742020573a31c388dd8",
+        "name": "disparador",
+        "comment": "Entidad del modelo base de SERENA",
+        "columnIds": [
+          "5e649c7c61db794dd576",
+          "26076d622df89d503192",
+          "99aa8ddcd7c29f27fce8"
+        ],
+        "ui": {
+          "x": 1013.1819,
+          "y": 579.0913,
+          "color": "#F1F5F9"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "19b317fd2c233dc2d4a0": {
+        "id": "19b317fd2c233dc2d4a0",
+        "tableId": "0106cb92706c7a63686e",
+        "name": "canal",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "25e9c2141f752c8b407e": {
+        "id": "25e9c2141f752c8b407e",
+        "tableId": "0106cb92706c7a63686e",
+        "name": "tipo_notificacion",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "bef9eeda50a8a374bb08": {
+        "id": "bef9eeda50a8a374bb08",
+        "tableId": "0106cb92706c7a63686e",
+        "name": "frecuencia",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "d33501b9f4486e46ffd5": {
+        "id": "d33501b9f4486e46ffd5",
+        "tableId": "0106cb92706c7a63686e",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 8
+      },
+      "da8d2c9c86ab93fcacf1": {
+        "id": "da8d2c9c86ab93fcacf1",
+        "tableId": "0106cb92706c7a63686e",
+        "name": "id_preferencia",
+        "dataType": "INT",
+        "options": 11
+      },
+      "fa09bc2ce3f12d6bc7f7": {
+        "id": "fa09bc2ce3f12d6bc7f7",
+        "tableId": "0106cb92706c7a63686e",
+        "name": "activo",
+        "dataType": "BIT",
+        "options": 0
+      },
+      "13e4d9c4f68648e5deea": {
+        "id": "13e4d9c4f68648e5deea",
+        "tableId": "01096ab282cf842602a9",
+        "name": "id_vinculo",
+        "dataType": "INT",
+        "options": 11
+      },
+      "1625046702d05d660346": {
+        "id": "1625046702d05d660346",
+        "tableId": "01096ab282cf842602a9",
+        "name": "fecha_fin",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "17d7769c9dbc921ded4d": {
+        "id": "17d7769c9dbc921ded4d",
+        "tableId": "01096ab282cf842602a9",
+        "name": "estado_vinculo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "34256673e794f7a47e1a": {
+        "id": "34256673e794f7a47e1a",
+        "tableId": "01096ab282cf842602a9",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "72f9f4a5faa9e0485cd3": {
+        "id": "72f9f4a5faa9e0485cd3",
+        "tableId": "01096ab282cf842602a9",
+        "name": "id_especialista",
+        "dataType": "INT",
+        "options": 8
+      },
+      "dad72bf11f4ddd02e888": {
+        "id": "dad72bf11f4ddd02e888",
+        "tableId": "01096ab282cf842602a9",
+        "name": "fecha_inicio",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "dc6768a89a25fda476d3": {
+        "id": "dc6768a89a25fda476d3",
+        "tableId": "01096ab282cf842602a9",
+        "name": "frecuencia_sesion",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "0610518d523caf2d7fc9": {
+        "id": "0610518d523caf2d7fc9",
+        "tableId": "16be9dfafc4fe2ff93b4",
+        "name": "fecha_hora_sesion",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "803a203633dc5d16ffbe": {
+        "id": "803a203633dc5d16ffbe",
+        "tableId": "16be9dfafc4fe2ff93b4",
+        "name": "modalidad",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "85a8f3082e3009e12aa9": {
+        "id": "85a8f3082e3009e12aa9",
+        "tableId": "16be9dfafc4fe2ff93b4",
+        "name": "duracion_minutos",
+        "dataType": "INT",
+        "options": 0
+      },
+      "908767832367cb6a88cb": {
+        "id": "908767832367cb6a88cb",
+        "tableId": "16be9dfafc4fe2ff93b4",
+        "name": "id_vinculo",
+        "dataType": "INT",
+        "options": 8
+      },
+      "b7f3c4c827762412019e": {
+        "id": "b7f3c4c827762412019e",
+        "tableId": "16be9dfafc4fe2ff93b4",
+        "name": "estado_sesion",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "c0202f68829a86798bcc": {
+        "id": "c0202f68829a86798bcc",
+        "tableId": "16be9dfafc4fe2ff93b4",
+        "name": "id_sesion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "d6780c7e87afb4a84cf2": {
+        "id": "d6780c7e87afb4a84cf2",
+        "tableId": "16be9dfafc4fe2ff93b4",
+        "name": "observaciones_clinicas",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "21ff17f7c23a2ebb1542": {
+        "id": "21ff17f7c23a2ebb1542",
+        "tableId": "2535380185cb71d5079d",
+        "name": "id_especialista",
+        "dataType": "INT",
+        "options": 0
+      },
+      "2e8fa77fe9c6ae863d78": {
+        "id": "2e8fa77fe9c6ae863d78",
+        "tableId": "2535380185cb71d5079d",
+        "name": "tipo_alerta",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "445fa144580225edf2fd": {
+        "id": "445fa144580225edf2fd",
+        "tableId": "2535380185cb71d5079d",
+        "name": "fecha_atencion",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "4b1c8c321a9dc1643351": {
+        "id": "4b1c8c321a9dc1643351",
+        "tableId": "2535380185cb71d5079d",
+        "name": "id_analisis",
+        "dataType": "INT",
+        "options": 8
+      },
+      "5b775429f225ebc6809e": {
+        "id": "5b775429f225ebc6809e",
+        "tableId": "2535380185cb71d5079d",
+        "name": "fecha_generacion",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "96abfdd4c054c52141bf": {
+        "id": "96abfdd4c054c52141bf",
+        "tableId": "2535380185cb71d5079d",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 8
+      },
+      "c7a2c3b58268c7a74806": {
+        "id": "c7a2c3b58268c7a74806",
+        "tableId": "2535380185cb71d5079d",
+        "name": "estado_alerta",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "e3c636588f6708b5cdb1": {
+        "id": "e3c636588f6708b5cdb1",
+        "tableId": "2535380185cb71d5079d",
+        "name": "id_alerta",
+        "dataType": "INT",
+        "options": 11
+      },
+      "181022616381535a3166": {
+        "id": "181022616381535a3166",
+        "tableId": "30ffcf3586ccd3cf3da8",
+        "name": "observaciones",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "32995254198e58f8a2ef": {
+        "id": "32995254198e58f8a2ef",
+        "tableId": "30ffcf3586ccd3cf3da8",
+        "name": "id_ejecucion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "4699804b2d780cca5c4f": {
+        "id": "4699804b2d780cca5c4f",
+        "tableId": "30ffcf3586ccd3cf3da8",
+        "name": "id_tarea",
+        "dataType": "INT",
+        "options": 8
+      },
+      "aa7f5267ae0012125c82": {
+        "id": "aa7f5267ae0012125c82",
+        "tableId": "30ffcf3586ccd3cf3da8",
+        "name": "resultado",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "d76066559f750d3dcdbf": {
+        "id": "d76066559f750d3dcdbf",
+        "tableId": "30ffcf3586ccd3cf3da8",
+        "name": "fecha_ejecucion",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "e137bf71a039fa03c9ed": {
+        "id": "e137bf71a039fa03c9ed",
+        "tableId": "30ffcf3586ccd3cf3da8",
+        "name": "duracion_minutos",
+        "dataType": "INT",
+        "options": 0
+      },
+      "44ad67f2dab8cafc7afa": {
+        "id": "44ad67f2dab8cafc7afa",
+        "tableId": "3e97f52631013c04a541",
+        "name": "parentesco",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "7ea0800b4c0de04e474f": {
+        "id": "7ea0800b4c0de04e474f",
+        "tableId": "3e97f52631013c04a541",
+        "name": "autorizado_contacto",
+        "dataType": "BIT",
+        "options": 0
+      },
+      "992a867df977c949d3cf": {
+        "id": "992a867df977c949d3cf",
+        "tableId": "3e97f52631013c04a541",
+        "name": "id_contacto",
+        "dataType": "INT",
+        "options": 11
+      },
+      "a2c938e642eea9bee105": {
+        "id": "a2c938e642eea9bee105",
+        "tableId": "3e97f52631013c04a541",
+        "name": "telefono",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "b28bd462b94363c060c9": {
+        "id": "b28bd462b94363c060c9",
+        "tableId": "3e97f52631013c04a541",
+        "name": "nombre",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "dee049138ff3bf6cc110": {
+        "id": "dee049138ff3bf6cc110",
+        "tableId": "3e97f52631013c04a541",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "2647751efb95494eaec3": {
+        "id": "2647751efb95494eaec3",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "intensidad",
+        "dataType": "INT",
+        "options": 8
+      },
+      "38d74b7efffa48fe7e4c": {
+        "id": "38d74b7efffa48fe7e4c",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "id_emocion",
+        "dataType": "INT",
+        "options": 8
+      },
+      "6af6e56456fb02874619": {
+        "id": "6af6e56456fb02874619",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "id_registro",
+        "dataType": "INT",
+        "options": 11
+      },
+      "7c3f80e28f42edb37dd8": {
+        "id": "7c3f80e28f42edb37dd8",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "canal_registro",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "85596f67dbf7633967c2": {
+        "id": "85596f67dbf7633967c2",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "url_audio",
+        "dataType": "NVARCHAR(500)",
+        "options": 0
+      },
+      "ad62892760411acec4a2": {
+        "id": "ad62892760411acec4a2",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "nota_texto",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "e29d148f27f30ec7f349": {
+        "id": "e29d148f27f30ec7f349",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "fecha_hora_registro",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "ec908a55aa699c58f156": {
+        "id": "ec908a55aa699c58f156",
+        "tableId": "475befbc9f0dfc06f722",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "30c32101a8bf8f8deeac": {
+        "id": "30c32101a8bf8f8deeac",
+        "tableId": "5c88c612860eb5309c20",
+        "name": "anios_experiencia",
+        "dataType": "INT",
+        "options": 0
+      },
+      "4af6b05c623275486024": {
+        "id": "4af6b05c623275486024",
+        "tableId": "5c88c612860eb5309c20",
+        "name": "tipo_especialista",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "5b897f7762eb35ab1b8f": {
+        "id": "5b897f7762eb35ab1b8f",
+        "tableId": "5c88c612860eb5309c20",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 12
+      },
+      "5d9c88e48543637cdc44": {
+        "id": "5d9c88e48543637cdc44",
+        "tableId": "5c88c612860eb5309c20",
+        "name": "numero_colegiatura",
+        "dataType": "NVARCHAR(150)",
+        "options": 4
+      },
+      "955dbc8c2ffeecd399b2": {
+        "id": "955dbc8c2ffeecd399b2",
+        "tableId": "5c88c612860eb5309c20",
+        "name": "id_especialista",
+        "dataType": "INT",
+        "options": 11
+      },
+      "f9f8907a2bc740f964a0": {
+        "id": "f9f8907a2bc740f964a0",
+        "tableId": "5c88c612860eb5309c20",
+        "name": "centro_atencion",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "b7e81371be4ea9b0ba37": {
+        "id": "b7e81371be4ea9b0ba37",
+        "tableId": "69930682798355229228",
+        "name": "id_registro",
+        "dataType": "INT",
+        "options": 10
+      },
+      "dd1f991a8212c2da47a3": {
+        "id": "dd1f991a8212c2da47a3",
+        "tableId": "69930682798355229228",
+        "name": "id_disparador",
+        "dataType": "INT",
+        "options": 10
+      },
+      "0d70e8c0beb13cd44af2": {
+        "id": "0d70e8c0beb13cd44af2",
+        "tableId": "714d9708375f2eefbfd5",
+        "name": "id_recurso",
+        "dataType": "INT",
+        "options": 8
+      },
+      "32420b2d257f5f38063a": {
+        "id": "32420b2d257f5f38063a",
+        "tableId": "714d9708375f2eefbfd5",
+        "name": "id_recomendacion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "528242cea3f0d65ce757": {
+        "id": "528242cea3f0d65ce757",
+        "tableId": "714d9708375f2eefbfd5",
+        "name": "origen",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "884d7ac82f471f580c15": {
+        "id": "884d7ac82f471f580c15",
+        "tableId": "714d9708375f2eefbfd5",
+        "name": "id_especialista",
+        "dataType": "INT",
+        "options": 0
+      },
+      "9123e43fe9dd9f02b8a4": {
+        "id": "9123e43fe9dd9f02b8a4",
+        "tableId": "714d9708375f2eefbfd5",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "9e82c2a5b8b6d95a13d0": {
+        "id": "9e82c2a5b8b6d95a13d0",
+        "tableId": "714d9708375f2eefbfd5",
+        "name": "fecha_recomendacion",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "bf891e5265ff90b5090b": {
+        "id": "bf891e5265ff90b5090b",
+        "tableId": "714d9708375f2eefbfd5",
+        "name": "id_alerta",
+        "dataType": "INT",
+        "options": 0
+      },
+      "1d164913eb2c973cfccd": {
+        "id": "1d164913eb2c973cfccd",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "puntaje_riesgo",
+        "dataType": "DECIMAL(10,2)",
+        "options": 8
+      },
+      "242b48ef1ff8085d8569": {
+        "id": "242b48ef1ff8085d8569",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "patron_detectado",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "712eb24170a0b942ea2e": {
+        "id": "712eb24170a0b942ea2e",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "periodo_fin",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "7e04d498fe8ac22ed817": {
+        "id": "7e04d498fe8ac22ed817",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "fecha_analisis",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "a191fd27722d56abf5ea": {
+        "id": "a191fd27722d56abf5ea",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "id_analisis",
+        "dataType": "INT",
+        "options": 11
+      },
+      "a450e09127daf3cb6565": {
+        "id": "a450e09127daf3cb6565",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "bce682828c9a4835e98c": {
+        "id": "bce682828c9a4835e98c",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "periodo_inicio",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "d15dbe6687f0fcd6096b": {
+        "id": "d15dbe6687f0fcd6096b",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "nivel_riesgo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "f547c960c8e7b7bb1cda": {
+        "id": "f547c960c8e7b7bb1cda",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "resumen_clinico",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "f9511b35b4b1aea30f6e": {
+        "id": "f9511b35b4b1aea30f6e",
+        "tableId": "73f9e3719a07a02aafa1",
+        "name": "version_modelo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "4a780c43eba0a0062590": {
+        "id": "4a780c43eba0a0062590",
+        "tableId": "7d24d5614d71ddf4bd6c",
+        "name": "nombre_rol",
+        "dataType": "NVARCHAR(150)",
+        "options": 12
+      },
+      "8a532b5ec1c4bc015f89": {
+        "id": "8a532b5ec1c4bc015f89",
+        "tableId": "7d24d5614d71ddf4bd6c",
+        "name": "id_rol",
+        "dataType": "INT",
+        "options": 11
+      },
+      "ecca42c5d213c1cd46e8": {
+        "id": "ecca42c5d213c1cd46e8",
+        "tableId": "7d24d5614d71ddf4bd6c",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "39105858357711488fad": {
+        "id": "39105858357711488fad",
+        "tableId": "7fbb32e6eb6fbb82aff2",
+        "name": "id_objetivo",
+        "dataType": "INT",
+        "options": 8
+      },
+      "7601458fbf1558cdf9fa": {
+        "id": "7601458fbf1558cdf9fa",
+        "tableId": "7fbb32e6eb6fbb82aff2",
+        "name": "id_avance",
+        "dataType": "INT",
+        "options": 11
+      },
+      "80287f09eb1759ff0123": {
+        "id": "80287f09eb1759ff0123",
+        "tableId": "7fbb32e6eb6fbb82aff2",
+        "name": "observaciones",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "88e021d020b4694fb39a": {
+        "id": "88e021d020b4694fb39a",
+        "tableId": "7fbb32e6eb6fbb82aff2",
+        "name": "porcentaje_avance",
+        "dataType": "DECIMAL(10,2)",
+        "options": 0
+      },
+      "d355235197d50efdd41a": {
+        "id": "d355235197d50efdd41a",
+        "tableId": "7fbb32e6eb6fbb82aff2",
+        "name": "fecha_registro",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "1cce4c7bbb31738bfe27": {
+        "id": "1cce4c7bbb31738bfe27",
+        "tableId": "874c4acc119d35329352",
+        "name": "id_intervencion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "26d4313263d4e87a062d": {
+        "id": "26d4313263d4e87a062d",
+        "tableId": "874c4acc119d35329352",
+        "name": "id_alerta",
+        "dataType": "INT",
+        "options": 8
+      },
+      "334f516a9db7eaebd829": {
+        "id": "334f516a9db7eaebd829",
+        "tableId": "874c4acc119d35329352",
+        "name": "resultado",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "71cb24fed17d782bd0d4": {
+        "id": "71cb24fed17d782bd0d4",
+        "tableId": "874c4acc119d35329352",
+        "name": "accion_realizada",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "84bbf1ddf2c04f1da226": {
+        "id": "84bbf1ddf2c04f1da226",
+        "tableId": "874c4acc119d35329352",
+        "name": "fecha_intervencion",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "dabc01ff760799c52ed5": {
+        "id": "dabc01ff760799c52ed5",
+        "tableId": "874c4acc119d35329352",
+        "name": "id_especialista",
+        "dataType": "INT",
+        "options": 8
+      },
+      "04d8a0e936789236672e": {
+        "id": "04d8a0e936789236672e",
+        "tableId": "a290f27f405b0acf35c8",
+        "name": "fecha_actualizacion",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "108345011b72de3bbc37": {
+        "id": "108345011b72de3bbc37",
+        "tableId": "a290f27f405b0acf35c8",
+        "name": "senales_alerta",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "1104595eb96ca35ca22b": {
+        "id": "1104595eb96ca35ca22b",
+        "tableId": "a290f27f405b0acf35c8",
+        "name": "id_plan_seguridad",
+        "dataType": "INT",
+        "options": 11
+      },
+      "2a54c955a0a917fb54d4": {
+        "id": "2a54c955a0a917fb54d4",
+        "tableId": "a290f27f405b0acf35c8",
+        "name": "id_vinculo",
+        "dataType": "INT",
+        "options": 8
+      },
+      "9f025d8743b01fdb7386": {
+        "id": "9f025d8743b01fdb7386",
+        "tableId": "a290f27f405b0acf35c8",
+        "name": "acciones_recomendadas",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "0120d02642baf5399d99": {
+        "id": "0120d02642baf5399d99",
+        "tableId": "a5c484ef0f5b43f186c8",
+        "name": "categoria",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "1f2ba3fb6a0d255fa473": {
+        "id": "1f2ba3fb6a0d255fa473",
+        "tableId": "a5c484ef0f5b43f186c8",
+        "name": "id_emocion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "2965909438298d4a4fbf": {
+        "id": "2965909438298d4a4fbf",
+        "tableId": "a5c484ef0f5b43f186c8",
+        "name": "nombre_emocion",
+        "dataType": "NVARCHAR(150)",
+        "options": 12
+      },
+      "b9319abf00d2d72020a1": {
+        "id": "b9319abf00d2d72020a1",
+        "tableId": "a5c484ef0f5b43f186c8",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "0626ab1b824e624648eb": {
+        "id": "0626ab1b824e624648eb",
+        "tableId": "ac6a2a39919e561b038f",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 12
+      },
+      "376ec631c0a4d45af844": {
+        "id": "376ec631c0a4d45af844",
+        "tableId": "ac6a2a39919e561b038f",
+        "name": "sexo",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "6652745ee194542ca9df": {
+        "id": "6652745ee194542ca9df",
+        "tableId": "ac6a2a39919e561b038f",
+        "name": "distrito",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "a9c6e15534d29ef1c437": {
+        "id": "a9c6e15534d29ef1c437",
+        "tableId": "ac6a2a39919e561b038f",
+        "name": "fecha_nacimiento",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "aaead01308d31b5da1f8": {
+        "id": "aaead01308d31b5da1f8",
+        "tableId": "ac6a2a39919e561b038f",
+        "name": "condicion_principal",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "ad375672c22e9e44f7ae": {
+        "id": "ad375672c22e9e44f7ae",
+        "tableId": "ac6a2a39919e561b038f",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 11
+      },
+      "f69718cf447682453d35": {
+        "id": "f69718cf447682453d35",
+        "tableId": "ac6a2a39919e561b038f",
+        "name": "sistema_operativo",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "2441785c56b1f68fd8d6": {
+        "id": "2441785c56b1f68fd8d6",
+        "tableId": "beceec127eac4744889a",
+        "name": "version_politica",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "2a631ec5c86287f5e71d": {
+        "id": "2a631ec5c86287f5e71d",
+        "tableId": "beceec127eac4744889a",
+        "name": "fecha_aceptacion",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "6265c35c72529366869e": {
+        "id": "6265c35c72529366869e",
+        "tableId": "beceec127eac4744889a",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 8
+      },
+      "7bc836d74ff9f57c5d4d": {
+        "id": "7bc836d74ff9f57c5d4d",
+        "tableId": "beceec127eac4744889a",
+        "name": "id_consentimiento",
+        "dataType": "INT",
+        "options": 11
+      },
+      "a71d6384999229d8e149": {
+        "id": "a71d6384999229d8e149",
+        "tableId": "beceec127eac4744889a",
+        "name": "tipo_consentimiento",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "d2b4e1ef513617ee7d3f": {
+        "id": "d2b4e1ef513617ee7d3f",
+        "tableId": "beceec127eac4744889a",
+        "name": "fecha_revocacion",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "1078921f3e5bbb0440fc": {
+        "id": "1078921f3e5bbb0440fc",
+        "tableId": "c4374e0132ae378cc96e",
+        "name": "estado_plan",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "22877f3df54b0d01fedf": {
+        "id": "22877f3df54b0d01fedf",
+        "tableId": "c4374e0132ae378cc96e",
+        "name": "id_plan",
+        "dataType": "INT",
+        "options": 11
+      },
+      "7014e381f1b77e01012f": {
+        "id": "7014e381f1b77e01012f",
+        "tableId": "c4374e0132ae378cc96e",
+        "name": "fecha_fin",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "85dc4e880273fb2b8155": {
+        "id": "85dc4e880273fb2b8155",
+        "tableId": "c4374e0132ae378cc96e",
+        "name": "id_vinculo",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c8ec2eae19c8ccf570d7": {
+        "id": "c8ec2eae19c8ccf570d7",
+        "tableId": "c4374e0132ae378cc96e",
+        "name": "fecha_inicio",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "eea714735e56a9adc18f": {
+        "id": "eea714735e56a9adc18f",
+        "tableId": "c4374e0132ae378cc96e",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "014d8e97a458d9ca22c4": {
+        "id": "014d8e97a458d9ca22c4",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "id_tarea",
+        "dataType": "INT",
+        "options": 11
+      },
+      "1097045d6393eedcf974": {
+        "id": "1097045d6393eedcf974",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "titulo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "19363ed1104d15990a7c": {
+        "id": "19363ed1104d15990a7c",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "247b089d9af99fe76482": {
+        "id": "247b089d9af99fe76482",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "id_vinculo",
+        "dataType": "INT",
+        "options": 8
+      },
+      "669245b0969bd65d66d9": {
+        "id": "669245b0969bd65d66d9",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "comentario_paciente",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "6ece206a9ba1800e58cd": {
+        "id": "6ece206a9ba1800e58cd",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "fecha_limite",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "c121e21de8993cda7136": {
+        "id": "c121e21de8993cda7136",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "estado_tarea",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "e72fb7c553163d2061e9": {
+        "id": "e72fb7c553163d2061e9",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "fecha_asignacion",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "e9aee985a37b4a6859c7": {
+        "id": "e9aee985a37b4a6859c7",
+        "tableId": "c9c75ac0aa159c307116",
+        "name": "fecha_completado",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "0d4375491c1fe432413f": {
+        "id": "0d4375491c1fe432413f",
+        "tableId": "cb38cfa086e82c24073b",
+        "name": "id_recurso",
+        "dataType": "INT",
+        "options": 8
+      },
+      "28429fd1def6c24eca26": {
+        "id": "28429fd1def6c24eca26",
+        "tableId": "cb38cfa086e82c24073b",
+        "name": "duracion_minutos",
+        "dataType": "INT",
+        "options": 0
+      },
+      "2964a260be928b7fcef9": {
+        "id": "2964a260be928b7fcef9",
+        "tableId": "cb38cfa086e82c24073b",
+        "name": "fecha_uso",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "350e5e3e491133367764": {
+        "id": "350e5e3e491133367764",
+        "tableId": "cb38cfa086e82c24073b",
+        "name": "valoracion",
+        "dataType": "INT",
+        "options": 0
+      },
+      "490daf6543ba4da505ce": {
+        "id": "490daf6543ba4da505ce",
+        "tableId": "cb38cfa086e82c24073b",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "d16ec284b9697747196f": {
+        "id": "d16ec284b9697747196f",
+        "tableId": "cb38cfa086e82c24073b",
+        "name": "id_uso",
+        "dataType": "INT",
+        "options": 11
+      },
+      "3eeb1525f11b97fbb7ca": {
+        "id": "3eeb1525f11b97fbb7ca",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "telefono",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "40e05ea9dc1e91703344": {
+        "id": "40e05ea9dc1e91703344",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "fecha_registro",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "45c69b3db42e402dff2c": {
+        "id": "45c69b3db42e402dff2c",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "estado_cuenta",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "54d3c15fb64bec5ed189": {
+        "id": "54d3c15fb64bec5ed189",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "correo_electronico",
+        "dataType": "NVARCHAR(150)",
+        "options": 12
+      },
+      "607f68fecf73b4f5756b": {
+        "id": "607f68fecf73b4f5756b",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "contrasena_hash",
+        "dataType": "NVARCHAR(500)",
+        "options": 8
+      },
+      "75ad9af5cfe030874cd2": {
+        "id": "75ad9af5cfe030874cd2",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "apellidos",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "8080b4c963d75aafce1f": {
+        "id": "8080b4c963d75aafce1f",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "id_rol",
+        "dataType": "INT",
+        "options": 8
+      },
+      "af91b414be5adfea201e": {
+        "id": "af91b414be5adfea201e",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 11
+      },
+      "baeed2dedd7ac22eeb98": {
+        "id": "baeed2dedd7ac22eeb98",
+        "tableId": "cbde02f6eac9fe6bc825",
+        "name": "nombres",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "46550866a23800d9541c": {
+        "id": "46550866a23800d9541c",
+        "tableId": "ce50d7f91d0e95606ee4",
+        "name": "id_auditoria",
+        "dataType": "INT",
+        "options": 11
+      },
+      "47446545fd65af60a239": {
+        "id": "47446545fd65af60a239",
+        "tableId": "ce50d7f91d0e95606ee4",
+        "name": "fecha_hora",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "657d3703d19233307f4d": {
+        "id": "657d3703d19233307f4d",
+        "tableId": "ce50d7f91d0e95606ee4",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 8
+      },
+      "cda21d1faab59bdfee0f": {
+        "id": "cda21d1faab59bdfee0f",
+        "tableId": "ce50d7f91d0e95606ee4",
+        "name": "resultado",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "d6324f5e02f5398c41b8": {
+        "id": "d6324f5e02f5398c41b8",
+        "tableId": "ce50d7f91d0e95606ee4",
+        "name": "accion",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "e966355854c861e7f859": {
+        "id": "e966355854c861e7f859",
+        "tableId": "ce50d7f91d0e95606ee4",
+        "name": "entidad_afectada",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "1c87f7b61d93bb1d4fe3": {
+        "id": "1c87f7b61d93bb1d4fe3",
+        "tableId": "d20d14b5ff2080cbea77",
+        "name": "titulo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "4d1d8dbebcd4d733da8f": {
+        "id": "4d1d8dbebcd4d733da8f",
+        "tableId": "d20d14b5ff2080cbea77",
+        "name": "estado_objetivo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "b2ccffc76ec94fdd74f9": {
+        "id": "b2ccffc76ec94fdd74f9",
+        "tableId": "d20d14b5ff2080cbea77",
+        "name": "fecha_objetivo",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "d32812b751b885df0d99": {
+        "id": "d32812b751b885df0d99",
+        "tableId": "d20d14b5ff2080cbea77",
+        "name": "id_objetivo",
+        "dataType": "INT",
+        "options": 11
+      },
+      "e797230528288dfc2a57": {
+        "id": "e797230528288dfc2a57",
+        "tableId": "d20d14b5ff2080cbea77",
+        "name": "id_plan",
+        "dataType": "INT",
+        "options": 8
+      },
+      "e9022002f2e2b5674f91": {
+        "id": "e9022002f2e2b5674f91",
+        "tableId": "d20d14b5ff2080cbea77",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "0b52e20e4c42768621ed": {
+        "id": "0b52e20e4c42768621ed",
+        "tableId": "dc09832d12972ab4a616",
+        "name": "horas_sueno",
+        "dataType": "DECIMAL(10,2)",
+        "options": 0
+      },
+      "1dfcbfc26546ab3d0d05": {
+        "id": "1dfcbfc26546ab3d0d05",
+        "tableId": "dc09832d12972ab4a616",
+        "name": "fecha_habito",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "55351c5848cee8c5765d": {
+        "id": "55351c5848cee8c5765d",
+        "tableId": "dc09832d12972ab4a616",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "b5e7b41b7a314842aadf": {
+        "id": "b5e7b41b7a314842aadf",
+        "tableId": "dc09832d12972ab4a616",
+        "name": "minutos_actividad_fisica",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c0bd5056245521766576": {
+        "id": "c0bd5056245521766576",
+        "tableId": "dc09832d12972ab4a616",
+        "name": "comidas_realizadas",
+        "dataType": "INT",
+        "options": 0
+      },
+      "f2094a0f825b4843473c": {
+        "id": "f2094a0f825b4843473c",
+        "tableId": "dc09832d12972ab4a616",
+        "name": "id_habito",
+        "dataType": "INT",
+        "options": 11
+      },
+      "f5dc07b1b63ad6abbd9f": {
+        "id": "f5dc07b1b63ad6abbd9f",
+        "tableId": "dc09832d12972ab4a616",
+        "name": "calidad_sueno",
+        "dataType": "INT",
+        "options": 0
+      },
+      "45f120473cb3f1d0c078": {
+        "id": "45f120473cb3f1d0c078",
+        "tableId": "dd09e2c8e88ad564ae69",
+        "name": "mensaje",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 8
+      },
+      "74058d02abf465295f62": {
+        "id": "74058d02abf465295f62",
+        "tableId": "dd09e2c8e88ad564ae69",
+        "name": "id_notificacion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "a7f43a3251541006aed2": {
+        "id": "a7f43a3251541006aed2",
+        "tableId": "dd09e2c8e88ad564ae69",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 8
+      },
+      "a9635d25ff7592303f6b": {
+        "id": "a9635d25ff7592303f6b",
+        "tableId": "dd09e2c8e88ad564ae69",
+        "name": "fecha_envio",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "bf295f51258c72cd0381": {
+        "id": "bf295f51258c72cd0381",
+        "tableId": "dd09e2c8e88ad564ae69",
+        "name": "tipo_notificacion",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "d6024be652dd9bf32081": {
+        "id": "d6024be652dd9bf32081",
+        "tableId": "dd09e2c8e88ad564ae69",
+        "name": "titulo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "4ebf64a6cffa2e101043": {
+        "id": "4ebf64a6cffa2e101043",
+        "tableId": "e03f0d775a9b9b27bb7c",
+        "name": "id_recurso",
+        "dataType": "INT",
+        "options": 11
+      },
+      "5418b947608df024ca09": {
+        "id": "5418b947608df024ca09",
+        "tableId": "e03f0d775a9b9b27bb7c",
+        "name": "tipo_recurso",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "6b124a260ecc51ccb339": {
+        "id": "6b124a260ecc51ccb339",
+        "tableId": "e03f0d775a9b9b27bb7c",
+        "name": "url_contenido",
+        "dataType": "NVARCHAR(500)",
+        "options": 8
+      },
+      "6e7196dd0ddb6fa66e97": {
+        "id": "6e7196dd0ddb6fa66e97",
+        "tableId": "e03f0d775a9b9b27bb7c",
+        "name": "duracion_minutos",
+        "dataType": "INT",
+        "options": 0
+      },
+      "a207ab5860f1ade9757d": {
+        "id": "a207ab5860f1ade9757d",
+        "tableId": "e03f0d775a9b9b27bb7c",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "dca77f3ce8b4fb88606c": {
+        "id": "dca77f3ce8b4fb88606c",
+        "tableId": "e03f0d775a9b9b27bb7c",
+        "name": "titulo",
+        "dataType": "NVARCHAR(150)",
+        "options": 8
+      },
+      "0924663e0f1a6a70ac94": {
+        "id": "0924663e0f1a6a70ac94",
+        "tableId": "e4bc39d2988dcc0ee957",
+        "name": "id_registro",
+        "dataType": "INT",
+        "options": 0
+      },
+      "7596d2aeb0478a8aa7bd": {
+        "id": "7596d2aeb0478a8aa7bd",
+        "tableId": "e4bc39d2988dcc0ee957",
+        "name": "fecha_crisis",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "d959fd79e9ee7e9b2350": {
+        "id": "d959fd79e9ee7e9b2350",
+        "tableId": "e4bc39d2988dcc0ee957",
+        "name": "id_crisis",
+        "dataType": "INT",
+        "options": 11
+      },
+      "db2fd454ef93b1b3f5d1": {
+        "id": "db2fd454ef93b1b3f5d1",
+        "tableId": "e4bc39d2988dcc0ee957",
+        "name": "intensidad",
+        "dataType": "INT",
+        "options": 0
+      },
+      "dd653038c9962f91153c": {
+        "id": "dd653038c9962f91153c",
+        "tableId": "e4bc39d2988dcc0ee957",
+        "name": "id_paciente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "fda026b6ca98d35c5f84": {
+        "id": "fda026b6ca98d35c5f84",
+        "tableId": "e4bc39d2988dcc0ee957",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "081935f837543ef17088": {
+        "id": "081935f837543ef17088",
+        "tableId": "f2e4c9432711a9783a24",
+        "name": "id_sesion",
+        "dataType": "INT",
+        "options": 8
+      },
+      "307e7f701759ef12dd3a": {
+        "id": "307e7f701759ef12dd3a",
+        "tableId": "f2e4c9432711a9783a24",
+        "name": "fecha_evaluacion",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "3d42d10af3adc3e66be5": {
+        "id": "3d42d10af3adc3e66be5",
+        "tableId": "f2e4c9432711a9783a24",
+        "name": "puntuacion",
+        "dataType": "INT",
+        "options": 0
+      },
+      "904ad710e8dc4d068522": {
+        "id": "904ad710e8dc4d068522",
+        "tableId": "f2e4c9432711a9783a24",
+        "name": "interpretacion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      },
+      "97168f5e7fec910f0419": {
+        "id": "97168f5e7fec910f0419",
+        "tableId": "f2e4c9432711a9783a24",
+        "name": "instrumento",
+        "dataType": "NVARCHAR(150)",
+        "options": 0
+      },
+      "d60ede46a04b81742755": {
+        "id": "d60ede46a04b81742755",
+        "tableId": "f2e4c9432711a9783a24",
+        "name": "id_evaluacion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "26076d622df89d503192": {
+        "id": "26076d622df89d503192",
+        "tableId": "f742020573a31c388dd8",
+        "name": "nombre_disparador",
+        "dataType": "NVARCHAR(150)",
+        "options": 12
+      },
+      "5e649c7c61db794dd576": {
+        "id": "5e649c7c61db794dd576",
+        "tableId": "f742020573a31c388dd8",
+        "name": "id_disparador",
+        "dataType": "INT",
+        "options": 11
+      },
+      "99aa8ddcd7c29f27fce8": {
+        "id": "99aa8ddcd7c29f27fce8",
+        "tableId": "f742020573a31c388dd8",
+        "name": "descripcion",
+        "dataType": "NVARCHAR(MAX)",
+        "options": 0
+      }
+    },
+    "relationshipEntities": {
+      "0060f1cad28767df07d3": {
+        "id": "0060f1cad28767df07d3",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "16be9dfafc4fe2ff93b4",
+          "columnIds": [
+            "c0202f68829a86798bcc"
+          ]
+        },
+        "end": {
+          "tableId": "f2e4c9432711a9783a24",
+          "columnIds": [
+            "081935f837543ef17088"
+          ]
+        }
+      },
+      "09a797e3c46d4fbc5530": {
+        "id": "09a797e3c46d4fbc5530",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "d20d14b5ff2080cbea77",
+          "columnIds": [
+            "d32812b751b885df0d99"
+          ]
+        },
+        "end": {
+          "tableId": "7fbb32e6eb6fbb82aff2",
+          "columnIds": [
+            "39105858357711488fad"
+          ]
+        }
+      },
+      "199b78e675be938e22b9": {
+        "id": "199b78e675be938e22b9",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "3e97f52631013c04a541",
+          "columnIds": [
+            "dee049138ff3bf6cc110"
+          ]
+        }
+      },
+      "1af773f92e36156b0cc0": {
+        "id": "1af773f92e36156b0cc0",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "5c88c612860eb5309c20",
+          "columnIds": [
+            "955dbc8c2ffeecd399b2"
+          ]
+        },
+        "end": {
+          "tableId": "714d9708375f2eefbfd5",
+          "columnIds": [
+            "884d7ac82f471f580c15"
+          ]
+        }
+      },
+      "1c0fbf99f9b370bcbf3c": {
+        "id": "1c0fbf99f9b370bcbf3c",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "714d9708375f2eefbfd5",
+          "columnIds": [
+            "9123e43fe9dd9f02b8a4"
+          ]
+        }
+      },
+      "1fa8fb7eca25a6ce1d8d": {
+        "id": "1fa8fb7eca25a6ce1d8d",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "7d24d5614d71ddf4bd6c",
+          "columnIds": [
+            "8a532b5ec1c4bc015f89"
+          ]
+        },
+        "end": {
+          "tableId": "cbde02f6eac9fe6bc825",
+          "columnIds": [
+            "8080b4c963d75aafce1f"
+          ]
+        }
+      },
+      "21edfc875ffce2ea37e0": {
+        "id": "21edfc875ffce2ea37e0",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "475befbc9f0dfc06f722",
+          "columnIds": [
+            "6af6e56456fb02874619"
+          ]
+        },
+        "end": {
+          "tableId": "69930682798355229228",
+          "columnIds": [
+            "b7e81371be4ea9b0ba37"
+          ]
+        }
+      },
+      "29dfba54dd4850ce1c11": {
+        "id": "29dfba54dd4850ce1c11",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "5c88c612860eb5309c20",
+          "columnIds": [
+            "955dbc8c2ffeecd399b2"
+          ]
+        },
+        "end": {
+          "tableId": "2535380185cb71d5079d",
+          "columnIds": [
+            "21ff17f7c23a2ebb1542"
+          ]
+        }
+      },
+      "2cdfae0083a9147bfd9d": {
+        "id": "2cdfae0083a9147bfd9d",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "5c88c612860eb5309c20",
+          "columnIds": [
+            "955dbc8c2ffeecd399b2"
+          ]
+        },
+        "end": {
+          "tableId": "01096ab282cf842602a9",
+          "columnIds": [
+            "72f9f4a5faa9e0485cd3"
+          ]
+        }
+      },
+      "336510776f359001c426": {
+        "id": "336510776f359001c426",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "2535380185cb71d5079d",
+          "columnIds": [
+            "e3c636588f6708b5cdb1"
+          ]
+        },
+        "end": {
+          "tableId": "714d9708375f2eefbfd5",
+          "columnIds": [
+            "bf891e5265ff90b5090b"
+          ]
+        }
+      },
+      "44d27860c170fe161c44": {
+        "id": "44d27860c170fe161c44",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "cbde02f6eac9fe6bc825",
+          "columnIds": [
+            "af91b414be5adfea201e"
+          ]
+        },
+        "end": {
+          "tableId": "beceec127eac4744889a",
+          "columnIds": [
+            "6265c35c72529366869e"
+          ]
+        }
+      },
+      "4afc2231fbc9de528910": {
+        "id": "4afc2231fbc9de528910",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "73f9e3719a07a02aafa1",
+          "columnIds": [
+            "a191fd27722d56abf5ea"
+          ]
+        },
+        "end": {
+          "tableId": "2535380185cb71d5079d",
+          "columnIds": [
+            "4b1c8c321a9dc1643351"
+          ]
+        }
+      },
+      "4b8763d5f6eed3254e1d": {
+        "id": "4b8763d5f6eed3254e1d",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "cbde02f6eac9fe6bc825",
+          "columnIds": [
+            "af91b414be5adfea201e"
+          ]
+        },
+        "end": {
+          "tableId": "dd09e2c8e88ad564ae69",
+          "columnIds": [
+            "a7f43a3251541006aed2"
+          ]
+        }
+      },
+      "4f2c4ba1d7269262ce04": {
+        "id": "4f2c4ba1d7269262ce04",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "e03f0d775a9b9b27bb7c",
+          "columnIds": [
+            "4ebf64a6cffa2e101043"
+          ]
+        },
+        "end": {
+          "tableId": "cb38cfa086e82c24073b",
+          "columnIds": [
+            "0d4375491c1fe432413f"
+          ]
+        }
+      },
+      "5026de42a26189822c68": {
+        "id": "5026de42a26189822c68",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "2535380185cb71d5079d",
+          "columnIds": [
+            "e3c636588f6708b5cdb1"
+          ]
+        },
+        "end": {
+          "tableId": "874c4acc119d35329352",
+          "columnIds": [
+            "26d4313263d4e87a062d"
+          ]
+        }
+      },
+      "612a83cd0f72cc400a20": {
+        "id": "612a83cd0f72cc400a20",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "475befbc9f0dfc06f722",
+          "columnIds": [
+            "6af6e56456fb02874619"
+          ]
+        },
+        "end": {
+          "tableId": "e4bc39d2988dcc0ee957",
+          "columnIds": [
+            "0924663e0f1a6a70ac94"
+          ]
+        }
+      },
+      "6d84519159509d5f4152": {
+        "id": "6d84519159509d5f4152",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "c9c75ac0aa159c307116",
+          "columnIds": [
+            "014d8e97a458d9ca22c4"
+          ]
+        },
+        "end": {
+          "tableId": "30ffcf3586ccd3cf3da8",
+          "columnIds": [
+            "4699804b2d780cca5c4f"
+          ]
+        }
+      },
+      "7501069d510024c252b3": {
+        "id": "7501069d510024c252b3",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "dc09832d12972ab4a616",
+          "columnIds": [
+            "55351c5848cee8c5765d"
+          ]
+        }
+      },
+      "820387cd37da37add98c": {
+        "id": "820387cd37da37add98c",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "01096ab282cf842602a9",
+          "columnIds": [
+            "13e4d9c4f68648e5deea"
+          ]
+        },
+        "end": {
+          "tableId": "16be9dfafc4fe2ff93b4",
+          "columnIds": [
+            "908767832367cb6a88cb"
+          ]
+        }
+      },
+      "8fa45cfe9014034631f4": {
+        "id": "8fa45cfe9014034631f4",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "cbde02f6eac9fe6bc825",
+          "columnIds": [
+            "af91b414be5adfea201e"
+          ]
+        },
+        "end": {
+          "tableId": "ce50d7f91d0e95606ee4",
+          "columnIds": [
+            "657d3703d19233307f4d"
+          ]
+        }
+      },
+      "9f46d99f641f7ed599d0": {
+        "id": "9f46d99f641f7ed599d0",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "73f9e3719a07a02aafa1",
+          "columnIds": [
+            "a450e09127daf3cb6565"
+          ]
+        }
+      },
+      "ad48b31e3b974d7eb8c2": {
+        "id": "ad48b31e3b974d7eb8c2",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "a5c484ef0f5b43f186c8",
+          "columnIds": [
+            "1f2ba3fb6a0d255fa473"
+          ]
+        },
+        "end": {
+          "tableId": "475befbc9f0dfc06f722",
+          "columnIds": [
+            "38d74b7efffa48fe7e4c"
+          ]
+        }
+      },
+      "b14c856ff99501e49862": {
+        "id": "b14c856ff99501e49862",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "e4bc39d2988dcc0ee957",
+          "columnIds": [
+            "dd653038c9962f91153c"
+          ]
+        }
+      },
+      "b2284fb8b9dc8226c3e5": {
+        "id": "b2284fb8b9dc8226c3e5",
+        "relationshipType": 2,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "cbde02f6eac9fe6bc825",
+          "columnIds": [
+            "af91b414be5adfea201e"
+          ]
+        },
+        "end": {
+          "tableId": "5c88c612860eb5309c20",
+          "columnIds": [
+            "5b897f7762eb35ab1b8f"
+          ]
+        }
+      },
+      "b379a8e894051819b031": {
+        "id": "b379a8e894051819b031",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "cb38cfa086e82c24073b",
+          "columnIds": [
+            "490daf6543ba4da505ce"
+          ]
+        }
+      },
+      "b3c54472d529d77e8627": {
+        "id": "b3c54472d529d77e8627",
+        "relationshipType": 2,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "cbde02f6eac9fe6bc825",
+          "columnIds": [
+            "af91b414be5adfea201e"
+          ]
+        },
+        "end": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "0626ab1b824e624648eb"
+          ]
+        }
+      },
+      "b9b11e16254417332e0d": {
+        "id": "b9b11e16254417332e0d",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "01096ab282cf842602a9",
+          "columnIds": [
+            "13e4d9c4f68648e5deea"
+          ]
+        },
+        "end": {
+          "tableId": "c4374e0132ae378cc96e",
+          "columnIds": [
+            "85dc4e880273fb2b8155"
+          ]
+        }
+      },
+      "be5e5fc311f8a49771cd": {
+        "id": "be5e5fc311f8a49771cd",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "c4374e0132ae378cc96e",
+          "columnIds": [
+            "22877f3df54b0d01fedf"
+          ]
+        },
+        "end": {
+          "tableId": "d20d14b5ff2080cbea77",
+          "columnIds": [
+            "e797230528288dfc2a57"
+          ]
+        }
+      },
+      "da293bd7263b27e70cbb": {
+        "id": "da293bd7263b27e70cbb",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "5c88c612860eb5309c20",
+          "columnIds": [
+            "955dbc8c2ffeecd399b2"
+          ]
+        },
+        "end": {
+          "tableId": "874c4acc119d35329352",
+          "columnIds": [
+            "dabc01ff760799c52ed5"
+          ]
+        }
+      },
+      "dcaacf91f46562685d8a": {
+        "id": "dcaacf91f46562685d8a",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "e03f0d775a9b9b27bb7c",
+          "columnIds": [
+            "4ebf64a6cffa2e101043"
+          ]
+        },
+        "end": {
+          "tableId": "714d9708375f2eefbfd5",
+          "columnIds": [
+            "0d70e8c0beb13cd44af2"
+          ]
+        }
+      },
+      "e28d44fb3f0796936b24": {
+        "id": "e28d44fb3f0796936b24",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "cbde02f6eac9fe6bc825",
+          "columnIds": [
+            "af91b414be5adfea201e"
+          ]
+        },
+        "end": {
+          "tableId": "0106cb92706c7a63686e",
+          "columnIds": [
+            "d33501b9f4486e46ffd5"
+          ]
+        }
+      },
+      "e55594474516ee0c3b23": {
+        "id": "e55594474516ee0c3b23",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "f742020573a31c388dd8",
+          "columnIds": [
+            "5e649c7c61db794dd576"
+          ]
+        },
+        "end": {
+          "tableId": "69930682798355229228",
+          "columnIds": [
+            "dd1f991a8212c2da47a3"
+          ]
+        }
+      },
+      "f073e22a6647439850d9": {
+        "id": "f073e22a6647439850d9",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "475befbc9f0dfc06f722",
+          "columnIds": [
+            "ec908a55aa699c58f156"
+          ]
+        }
+      },
+      "f17057d24363e6857b4d": {
+        "id": "f17057d24363e6857b4d",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "ac6a2a39919e561b038f",
+          "columnIds": [
+            "ad375672c22e9e44f7ae"
+          ]
+        },
+        "end": {
+          "tableId": "01096ab282cf842602a9",
+          "columnIds": [
+            "34256673e794f7a47e1a"
+          ]
+        }
+      },
+      "f2273b2ec07266d839a0": {
+        "id": "f2273b2ec07266d839a0",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "01096ab282cf842602a9",
+          "columnIds": [
+            "13e4d9c4f68648e5deea"
+          ]
+        },
+        "end": {
+          "tableId": "a290f27f405b0acf35c8",
+          "columnIds": [
+            "2a54c955a0a917fb54d4"
+          ]
+        }
+      },
+      "f520b8ba7cf0a01bffcb": {
+        "id": "f520b8ba7cf0a01bffcb",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "01096ab282cf842602a9",
+          "columnIds": [
+            "13e4d9c4f68648e5deea"
+          ]
+        },
+        "end": {
+          "tableId": "c9c75ac0aa159c307116",
+          "columnIds": [
+            "247b089d9af99fe76482"
+          ]
+        }
+      }
+    }
+  }
+}
