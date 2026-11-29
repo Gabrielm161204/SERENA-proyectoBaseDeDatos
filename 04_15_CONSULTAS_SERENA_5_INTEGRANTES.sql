@@ -106,25 +106,26 @@ WHERE s.estado_sesion = 'Programada'
 ORDER BY s.fecha_hora_sesion ASC;
 GO
 
--- INTEGRANTE 3: REGISTROS EMOCIONALES Y HABITOS
+-- INTEGRANTE 3: EVENTOS DE CRISIS Y HABITOS
+-- Nota: las consultas sobre registros emocionales (intensidad >= 7 y
+-- intensidad sobre el promedio del paciente) se resuelven en MongoDB,
+-- ver coleccion-mongodb.js.
 
--- CONSULTA 07: Registros con intensidad emocional alta (>= 7).
+-- CONSULTA 07: Eventos de crisis con intensidad alta (>= 7).
 -- Teoria: WHERE, INNER JOIN y ORDER BY.
 -- La intensidad es solo un dato registrado, no un diagnostico.
 SELECT
-    re.id_registro,
+    ec.id_crisis,
     u.nombres,
     u.apellidos,
-    em.nombre_emocion,
-    re.intensidad,
-    re.canal_registro,
-    re.fecha_hora_registro
-FROM registro_emocional re
-INNER JOIN paciente p ON p.id_paciente = re.id_paciente
+    ec.intensidad,
+    ec.fecha_crisis,
+    ec.descripcion
+FROM evento_crisis ec
+INNER JOIN paciente p ON p.id_paciente = ec.id_paciente
 INNER JOIN usuario u ON u.id_usuario = p.id_usuario
-INNER JOIN emocion em ON em.id_emocion = re.id_emocion
-WHERE re.intensidad >= 7
-ORDER BY re.intensidad DESC, re.fecha_hora_registro DESC;
+WHERE ec.intensidad >= 7
+ORDER BY ec.intensidad DESC, ec.fecha_crisis DESC;
 GO
 
 -- CONSULTA 08: Pacientes con promedio de sueno menor de siete horas.
@@ -142,23 +143,23 @@ HAVING AVG(h.horas_sueno) < 7
 ORDER BY promedio_horas_sueno ASC;
 GO
 
--- CONSULTA 09: Registros cuya intensidad supera el promedio de su paciente.
+-- CONSULTA 09: Habitos cuya calidad de sueno esta bajo el promedio de su paciente.
 -- Teoria: subconsulta escalar correlacionada y AVG.
 SELECT
-    re.id_registro,
+    h.id_habito,
     u.nombres,
     u.apellidos,
-    re.intensidad,
-    re.fecha_hora_registro
-FROM registro_emocional re
-INNER JOIN paciente p ON p.id_paciente = re.id_paciente
+    h.fecha_habito,
+    h.calidad_sueno
+FROM habito_diario h
+INNER JOIN paciente p ON p.id_paciente = h.id_paciente
 INNER JOIN usuario u ON u.id_usuario = p.id_usuario
-WHERE re.intensidad > (
-    SELECT AVG(re2.intensidad)
-    FROM registro_emocional re2
-    WHERE re2.id_paciente = re.id_paciente
+WHERE h.calidad_sueno < (
+    SELECT AVG(CAST(h2.calidad_sueno AS DECIMAL(5,2)))
+    FROM habito_diario h2
+    WHERE h2.id_paciente = h.id_paciente
 )
-ORDER BY re.intensidad DESC, re.fecha_hora_registro DESC;
+ORDER BY h.calidad_sueno ASC, h.fecha_habito DESC;
 GO
 
 -- INTEGRANTE 4: PLANES, OBJETIVOS Y TAREAS

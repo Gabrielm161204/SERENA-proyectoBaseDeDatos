@@ -4,9 +4,11 @@ GO
 USE SERENA;
 GO
 
--- 1. CREACION DE TABLAS Y DEFINICION DE RESTRICCIONES
+-- 1. CREACION DE TABLAS Y DEFINICION DE RESTRICCIONES (SQL Server, 24 tablas)
 -- Primero se crean las tablas padre, luego las tablas dependientes.
 -- Los valores permitidos en los CHECK coinciden con los usados en 'carga de datos.sql'.
+-- Las entidades registro_emocional, registro_disparador, emocion, disparador,
+-- notificacion y auditoria_acceso se almacenan en MongoDB (ver coleccion-mongodb.js).
 
 -- 01. Tabla rol
 CREATE TABLE rol (
@@ -107,56 +109,7 @@ CREATE TABLE sesion_terapeutica (
 );
 GO
 
--- 07. Tabla emocion
-CREATE TABLE emocion (
-    id_emocion INT IDENTITY(1,1) NOT NULL,
-    nombre_emocion VARCHAR(150) NOT NULL,
-    categoria VARCHAR(150) NULL,
-    descripcion VARCHAR(MAX) NULL,
-    CONSTRAINT PK_emocion PRIMARY KEY (id_emocion),
-    CONSTRAINT UQ_emocion_nombre_emocion UNIQUE (nombre_emocion)
-);
-GO
-
--- 08. Tabla registro_emocional
-CREATE TABLE registro_emocional (
-    id_registro INT IDENTITY(1,1) NOT NULL,
-    id_paciente INT NOT NULL,
-    id_emocion INT NOT NULL,
-    intensidad INT NOT NULL,
-    nota_texto VARCHAR(MAX) NULL,
-    url_audio VARCHAR(500) NULL,
-    canal_registro VARCHAR(30) NOT NULL,
-    fecha_hora_registro DATETIME2(0) NOT NULL CONSTRAINT DF_registro_emocional_fecha DEFAULT SYSDATETIME(),
-    CONSTRAINT PK_registro_emocional PRIMARY KEY (id_registro),
-    CONSTRAINT FK_registro_emocional_paciente_id_paciente FOREIGN KEY (id_paciente) REFERENCES paciente (id_paciente),
-    CONSTRAINT FK_registro_emocional_emocion_id_emocion FOREIGN KEY (id_emocion) REFERENCES emocion (id_emocion),
-    CONSTRAINT CK_registro_emocional_intensidad CHECK (intensidad BETWEEN 1 AND 10),
-    CONSTRAINT CK_registro_emocional_canal CHECK (canal_registro IN ('Texto','Audio','Formulario'))
-);
-GO
-
--- 09. Tabla disparador
-CREATE TABLE disparador (
-    id_disparador INT IDENTITY(1,1) NOT NULL,
-    nombre_disparador VARCHAR(150) NOT NULL,
-    descripcion VARCHAR(MAX) NULL,
-    CONSTRAINT PK_disparador PRIMARY KEY (id_disparador),
-    CONSTRAINT UQ_disparador_nombre_disparador UNIQUE (nombre_disparador)
-);
-GO
-
--- 10. Tabla registro_disparador
-CREATE TABLE registro_disparador (
-    id_registro INT NOT NULL,
-    id_disparador INT NOT NULL,
-    CONSTRAINT PK_registro_disparador PRIMARY KEY (id_registro, id_disparador),
-    CONSTRAINT FK_registro_disparador_registro_emocional_id_registro FOREIGN KEY (id_registro) REFERENCES registro_emocional (id_registro),
-    CONSTRAINT FK_registro_disparador_disparador_id_disparador FOREIGN KEY (id_disparador) REFERENCES disparador (id_disparador)
-);
-GO
-
--- 11. Tabla habito_diario
+-- 07. Tabla habito_diario
 CREATE TABLE habito_diario (
     id_habito INT IDENTITY(1,1) NOT NULL,
     id_paciente INT NOT NULL,
@@ -175,7 +128,7 @@ CREATE TABLE habito_diario (
 );
 GO
 
--- 12. Tabla tarea_terapeutica
+-- 08. Tabla tarea_terapeutica
 CREATE TABLE tarea_terapeutica (
     id_tarea INT IDENTITY(1,1) NOT NULL,
     id_vinculo INT NOT NULL,
@@ -193,7 +146,7 @@ CREATE TABLE tarea_terapeutica (
 );
 GO
 
--- 13. Tabla analisis_ia
+-- 09. Tabla analisis_ia
 CREATE TABLE analisis_ia (
     id_analisis INT IDENTITY(1,1) NOT NULL,
     id_paciente INT NOT NULL,
@@ -213,7 +166,7 @@ CREATE TABLE analisis_ia (
 );
 GO
 
--- 14. Tabla alerta_riesgo
+-- 10. Tabla alerta_riesgo
 CREATE TABLE alerta_riesgo (
     id_alerta INT IDENTITY(1,1) NOT NULL,
     id_analisis INT NOT NULL,
@@ -231,20 +184,7 @@ CREATE TABLE alerta_riesgo (
 );
 GO
 
--- 15. Tabla notificacion
-CREATE TABLE notificacion (
-    id_notificacion INT IDENTITY(1,1) NOT NULL,
-    id_usuario INT NOT NULL,
-    tipo_notificacion VARCHAR(150) NOT NULL,
-    titulo VARCHAR(150) NOT NULL,
-    mensaje VARCHAR(MAX) NOT NULL,
-    fecha_envio DATETIME2(0) NOT NULL CONSTRAINT DF_notificacion_fecha_envio DEFAULT SYSDATETIME(),
-    CONSTRAINT PK_notificacion PRIMARY KEY (id_notificacion),
-    CONSTRAINT FK_notificacion_usuario_id_usuario FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
-);
-GO
-
--- 16. Tabla recurso_apoyo
+-- 11. Tabla recurso_apoyo
 CREATE TABLE recurso_apoyo (
     id_recurso INT IDENTITY(1,1) NOT NULL,
     titulo VARCHAR(150) NOT NULL,
@@ -257,7 +197,7 @@ CREATE TABLE recurso_apoyo (
 );
 GO
 
--- 17. Tabla recomendacion_recurso
+-- 12. Tabla recomendacion_recurso
 CREATE TABLE recomendacion_recurso (
     id_recomendacion INT IDENTITY(1,1) NOT NULL,
     id_paciente INT NOT NULL,
@@ -274,7 +214,7 @@ CREATE TABLE recomendacion_recurso (
 );
 GO
 
--- 18. Tabla consentimiento_datos
+-- 13. Tabla consentimiento_datos
 CREATE TABLE consentimiento_datos (
     id_consentimiento INT IDENTITY(1,1) NOT NULL,
     id_usuario INT NOT NULL,
@@ -289,7 +229,7 @@ CREATE TABLE consentimiento_datos (
 );
 GO
 
--- 19. Tabla plan_terapeutico
+-- 14. Tabla plan_terapeutico
 CREATE TABLE plan_terapeutico (
     id_plan INT IDENTITY(1,1) NOT NULL,
     id_vinculo INT NOT NULL,
@@ -304,7 +244,7 @@ CREATE TABLE plan_terapeutico (
 );
 GO
 
--- 20. Tabla objetivo_terapeutico
+-- 15. Tabla objetivo_terapeutico
 CREATE TABLE objetivo_terapeutico (
     id_objetivo INT IDENTITY(1,1) NOT NULL,
     id_plan INT NOT NULL,
@@ -318,7 +258,7 @@ CREATE TABLE objetivo_terapeutico (
 );
 GO
 
--- 21. Tabla contacto_emergencia (entidad adicional)
+-- 16. Tabla contacto_emergencia (entidad adicional)
 CREATE TABLE contacto_emergencia (
     id_contacto INT IDENTITY(1,1) NOT NULL,
     id_paciente INT NOT NULL,
@@ -331,7 +271,7 @@ CREATE TABLE contacto_emergencia (
 );
 GO
 
--- 22. Tabla plan_seguridad (entidad adicional)
+-- 17. Tabla plan_seguridad (entidad adicional)
 CREATE TABLE plan_seguridad (
     id_plan_seguridad INT IDENTITY(1,1) NOT NULL,
     id_vinculo INT NOT NULL,
@@ -343,7 +283,9 @@ CREATE TABLE plan_seguridad (
 );
 GO
 
--- 23. Tabla evento_crisis (entidad adicional)
+-- 18. Tabla evento_crisis (entidad adicional)
+-- id_registro referencia (sin FK) al campo id_registro de la coleccion
+-- registros_emocionales de MongoDB; la integridad entre bases la controla la aplicacion.
 CREATE TABLE evento_crisis (
     id_crisis INT IDENTITY(1,1) NOT NULL,
     id_paciente INT NOT NULL,
@@ -353,12 +295,11 @@ CREATE TABLE evento_crisis (
     descripcion VARCHAR(MAX) NULL,
     CONSTRAINT PK_evento_crisis PRIMARY KEY (id_crisis),
     CONSTRAINT FK_evento_crisis_paciente_id_paciente FOREIGN KEY (id_paciente) REFERENCES paciente (id_paciente),
-    CONSTRAINT FK_evento_crisis_registro_emocional_id_registro FOREIGN KEY (id_registro) REFERENCES registro_emocional (id_registro),
     CONSTRAINT CK_evento_crisis_intensidad CHECK (intensidad IS NULL OR intensidad BETWEEN 1 AND 10)
 );
 GO
 
--- 24. Tabla intervencion_alerta (entidad adicional)
+-- 19. Tabla intervencion_alerta (entidad adicional)
 CREATE TABLE intervencion_alerta (
     id_intervencion INT IDENTITY(1,1) NOT NULL,
     id_alerta INT NOT NULL,
@@ -372,7 +313,7 @@ CREATE TABLE intervencion_alerta (
 );
 GO
 
--- 25. Tabla evaluacion_clinica (entidad adicional)
+-- 20. Tabla evaluacion_clinica (entidad adicional)
 CREATE TABLE evaluacion_clinica (
     id_evaluacion INT IDENTITY(1,1) NOT NULL,
     id_sesion INT NOT NULL,
@@ -386,7 +327,7 @@ CREATE TABLE evaluacion_clinica (
 );
 GO
 
--- 26. Tabla avance_objetivo (entidad adicional)
+-- 21. Tabla avance_objetivo (entidad adicional)
 CREATE TABLE avance_objetivo (
     id_avance INT IDENTITY(1,1) NOT NULL,
     id_objetivo INT NOT NULL,
@@ -399,7 +340,7 @@ CREATE TABLE avance_objetivo (
 );
 GO
 
--- 27. Tabla ejecucion_tarea (entidad adicional)
+-- 22. Tabla ejecucion_tarea (entidad adicional)
 CREATE TABLE ejecucion_tarea (
     id_ejecucion INT IDENTITY(1,1) NOT NULL,
     id_tarea INT NOT NULL,
@@ -413,7 +354,7 @@ CREATE TABLE ejecucion_tarea (
 );
 GO
 
--- 28. Tabla uso_recurso (entidad adicional)
+-- 23. Tabla uso_recurso (entidad adicional)
 CREATE TABLE uso_recurso (
     id_uso INT IDENTITY(1,1) NOT NULL,
     id_paciente INT NOT NULL,
@@ -429,7 +370,7 @@ CREATE TABLE uso_recurso (
 );
 GO
 
--- 29. Tabla preferencia_notificacion (entidad adicional)
+-- 24. Tabla preferencia_notificacion (entidad adicional)
 CREATE TABLE preferencia_notificacion (
     id_preferencia INT IDENTITY(1,1) NOT NULL,
     id_usuario INT NOT NULL,
@@ -443,35 +384,18 @@ CREATE TABLE preferencia_notificacion (
 );
 GO
 
--- 30. Tabla auditoria_acceso (entidad adicional)
-CREATE TABLE auditoria_acceso (
-    id_auditoria INT IDENTITY(1,1) NOT NULL,
-    id_usuario INT NOT NULL,
-    accion VARCHAR(150) NULL,
-    entidad_afectada VARCHAR(150) NULL,
-    fecha_hora DATETIME2(0) NULL CONSTRAINT DF_auditoria_acceso_fecha DEFAULT SYSDATETIME(),
-    resultado VARCHAR(150) NULL,
-    CONSTRAINT PK_auditoria_acceso PRIMARY KEY (id_auditoria),
-    CONSTRAINT FK_auditoria_acceso_usuario_id_usuario FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
-);
-GO
-
 -- 2. INDICES SOBRE CLAVES FORANEAS Y CONSULTAS FRECUENTES
 CREATE INDEX IX_usuario_id_rol ON usuario (id_rol);
 CREATE INDEX IX_vinculo_id_paciente ON vinculo_terapeutico (id_paciente);
 CREATE INDEX IX_vinculo_id_especialista ON vinculo_terapeutico (id_especialista);
 CREATE INDEX IX_sesion_vinculo_fecha ON sesion_terapeutica (id_vinculo, fecha_hora_sesion);
-CREATE INDEX IX_registro_paciente_fecha ON registro_emocional (id_paciente, fecha_hora_registro DESC);
-CREATE INDEX IX_registro_id_emocion ON registro_emocional (id_emocion);
-CREATE INDEX IX_registro_disparador_id_disparador ON registro_disparador (id_disparador);
 CREATE INDEX IX_tarea_id_vinculo ON tarea_terapeutica (id_vinculo);
 CREATE INDEX IX_analisis_paciente_fecha ON analisis_ia (id_paciente, fecha_analisis DESC);
 CREATE INDEX IX_alerta_id_analisis ON alerta_riesgo (id_analisis);
 CREATE INDEX IX_alerta_estado ON alerta_riesgo (estado_alerta) INCLUDE (id_especialista);
-CREATE INDEX IX_notificacion_usuario_fecha ON notificacion (id_usuario, fecha_envio DESC);
 CREATE INDEX IX_recomendacion_id_paciente ON recomendacion_recurso (id_paciente);
 CREATE INDEX IX_recomendacion_id_recurso ON recomendacion_recurso (id_recurso);
 CREATE INDEX IX_plan_id_vinculo ON plan_terapeutico (id_vinculo);
 CREATE INDEX IX_objetivo_id_plan ON objetivo_terapeutico (id_plan);
-CREATE INDEX IX_auditoria_usuario_fecha ON auditoria_acceso (id_usuario, fecha_hora DESC);
+CREATE INDEX IX_evento_crisis_paciente ON evento_crisis (id_paciente);
 GO
