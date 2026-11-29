@@ -15,68 +15,95 @@ checklist
 - El informe falta actualizar los ultimos pasos ya -> dml
 
 
-# SERENA - Requisitos de capa de datos MongoDB
+# SERENA - Requisitos funcionales y criterios de aceptación
 
-## 1. Propósito
+## 1. Contexto
 
-Documentar las historias de usuario y criterios de aceptación en formato Gherkin para implementar la capa de datos del modelo documental **SERENA**, derivado del archivo Hackolade `SERENA_4_colecciones_Hackolade.hck.json`.
+Documento de requisitos funcionales de **SERENA**, elaborado a partir del análisis de entrevistas a los dos segmentos objetivo:
 
-## 2. Alcance
+- **Segmento 1: Especialistas en salud mental** (E1–E4: Mariana Espinoza, Rosario Perez, Marta Flores, Valeria Garcia).
+- **Segmento 2: Pacientes en tratamiento terapéutico** (P1–P4: Marco Estrada, Fabricio Morales, Andrea Cueva, Piero Sanchez).
 
-Colecciones incluidas:
+Hallazgos que sustentan los requisitos:
 
-- `pacientes`
-- `registros_emocionales`
-- `habitos_diarios`
-- `planes_terapeuticos`
+- 75 % de especialistas pierde visibilidad del estado emocional del paciente entre sesiones (E1, E3, E4).
+- 50 % dedica 20–30 min a recapitular el estado del paciente al inicio de la sesión (E1, E4).
+- 75 % requiere detección temprana de patrones de riesgo (E2, E3, E4).
+- 75 % de pacientes presenta sesgo de memoria al recordar emociones pasadas (P1, P3, P4).
+- 50 % percibe el registro manual como tedioso (P1, P4).
+- 50 % prefiere registro rápido por selección, texto breve o voz (P1, P4).
+- 25 % manifiesta preocupación por privacidad de datos emocionales (P2).
+- 50 % desea contención o retroalimentación inmediata (P2, P3).
 
-Patrones y decisiones incluidas:
+Los requisitos se expresan como User Stories bajo el formato **"Como \<actor\>, quiero \<acción\>, para \<beneficio\>"** e incluyen prioridad, evidencia y criterios de aceptación en formato Gherkin.
 
-- Documentos embebidos: `emocion`, `disparadores`, `objetivos`, `avances`.
-- Patrón Subset: `pacientes.registros_recientes` con máximo 2 elementos.
-- Integridad referencial lógica hacia `pacientes.id_paciente`.
-- Validación de esquema MongoDB con `validationLevel: Moderate` y `validationAction: Error`.
-- Índice base `_id_` por colección.
+## 2. Requisitos orientados al especialista
 
-## 3. Supuestos
+| ID | Historia de usuario | Prioridad | Evidencia | Criterios de aceptación en Gherkin |
+|---|---|---|---|---|
+| RF-01 | Como especialista, quiero visualizar un panel con el resumen del estado emocional de mis pacientes antes de la sesión, para reducir el tiempo que dedico a la recapitulación inicial. | Alta | E1, E4 | **Escenario 1: Panel con resumen antes de la sesión**<br>Dado un especialista autenticado con pacientes asignados<br>Cuando abre el panel previo a la sesión<br>Entonces visualiza el resumen del estado emocional de cada paciente<br>Y el resumen incluye los registros emocionales y hábitos más recientes.<br><br>**Escenario 2: Paciente sin registros recientes**<br>Dado un paciente asignado sin registros en el período consultado<br>Cuando el especialista abre el panel<br>Entonces el sistema indica que no hay datos suficientes para ese paciente. |
+| RF-02 | Como especialista, quiero recibir alertas cuando el sistema detecte un patrón de riesgo en un paciente, para intervenir de manera oportuna. | Alta | E2, E3, E4 | **Escenario 1: Alerta generada por patrón de riesgo**<br>Dado un paciente cuyos registros emocionales evidencian un patrón de riesgo<br>Cuando el sistema ejecuta el análisis periódico<br>Entonces se genera una alerta asociada al paciente y al especialista responsable.<br><br>**Escenario 2: Sin patrón de riesgo no hay alerta**<br>Dado un paciente cuyos registros no evidencian patrón de riesgo<br>Cuando el sistema ejecuta el análisis periódico<br>Entonces no se genera ninguna alerta. |
+| RF-03 | Como especialista, quiero asignar tareas terapéuticas a mis pacientes y dar seguimiento a su cumplimiento, para reforzar el tratamiento entre sesiones. | Media | E2, E4 | **Escenario 1: Asignación de tarea terapéutica**<br>Dado un especialista con un paciente vinculado<br>Cuando asigna una tarea con descripción y fecha límite<br>Entonces la tarea queda asociada al paciente<br>Y el paciente puede visualizarla en su aplicación.<br><br>**Escenario 2: Seguimiento de cumplimiento**<br>Dado un paciente con una tarea asignada<br>Cuando el paciente marca la tarea como completada<br>Entonces el especialista visualiza el estado de cumplimiento actualizado. |
+| RF-04 | Como especialista, quiero gestionar el seguimiento de varios pacientes desde una sola cuenta, para atender de forma eficiente mi carga de trabajo. | Media | E3 | **Escenario 1: Listado de pacientes asignados**<br>Dado un especialista autenticado con varios pacientes vinculados<br>Cuando accede a la vista de gestión de pacientes<br>Entonces visualiza el listado completo de sus pacientes con su estado de seguimiento.<br><br>**Escenario 2: Filtrado de pacientes**<br>Dado un especialista con múltiples pacientes<br>Cuando aplica un filtro por nombre o estado<br>Entonces el sistema muestra solo los pacientes que cumplen el criterio. |
+| RF-05 | Como especialista, quiero que el sistema envíe recordatorios automáticos a mis pacientes, para fomentar su adherencia al tratamiento. | Media | E3 | **Escenario 1: Programación de recordatorio**<br>Dado un especialista con un paciente vinculado<br>Cuando configura un recordatorio automático con frecuencia definida<br>Entonces el sistema programa el envío al paciente según la configuración.<br><br>**Escenario 2: Cancelación de recordatorio**<br>Dado un recordatorio activo<br>Cuando el especialista lo cancela<br>Entonces el sistema deja de enviar recordatorios a ese paciente. |
+| RF-06 | Como especialista, quiero registrar observaciones clínicas al finalizar cada sesión, para mantener un historial clínico completo del paciente. | Media | E1 | **Escenario 1: Registro de observación clínica**<br>Dado un especialista al finalizar una sesión con un paciente<br>Cuando registra una observación clínica<br>Entonces la observación queda asociada al paciente con fecha y autor.<br><br>**Escenario 2: Consulta de historial de observaciones**<br>Dado un paciente con observaciones previas<br>Cuando el especialista consulta el historial clínico<br>Entonces visualiza todas las observaciones ordenadas cronológicamente. |
+| RF-07 | Como especialista, quiero poder revisar y validar el resumen generado por la inteligencia artificial antes de tomar una decisión clínica, para conservar mi criterio profesional sobre el diagnóstico. | Alta | E1 | **Escenario 1: Validación del resumen IA**<br>Dado un resumen clínico generado por IA para un paciente<br>Cuando el especialista lo revisa y lo valida<br>Entonces el sistema marca el resumen como validado por el especialista.<br><br>**Escenario 2: Rechazo o edición del resumen IA**<br>Dado un resumen clínico generado por IA<br>Cuando el especialista lo rechaza o lo edita<br>Entonces el sistema conserva la versión del especialista como versión oficial del resumen. |
 
-- MongoDB no implementa claves foráneas nativas; la integridad referencial se valida en la capa de aplicación/API o mediante procesos transaccionales.
-- Los campos marcados como `required: true` en el modelo son obligatorios.
-- Los campos con `minimum` y `maximum` deben validarse según el rango indicado.
-- El modelo permite `additionalProperties: true`; por tanto, no se rechazan campos adicionales salvo decisión contraria.
-- El modelo no define enumeraciones para campos como `sexo`, `estado_cuenta`, `canal_registro`, `estado_plan` o `estado_objetivo`; su validación queda como decisión pendiente.
+## 3. Requisitos orientados al paciente
 
-## 4. Historias de usuario y criterios de aceptación
+| ID | Historia de usuario | Prioridad | Evidencia | Criterios de aceptación en Gherkin |
+|---|---|---|---|---|
+| RF-08 | Como paciente, quiero registrar mi estado emocional de forma rápida, mediante selección, texto o voz, para no sentir que el registro es una carga. | Alta | P1, P4 | **Escenario 1: Registro por selección**<br>Dado un paciente autenticado que inicia un nuevo registro emocional<br>Cuando selecciona una emoción e indica su intensidad<br>Entonces el sistema guarda el registro en pocos pasos.<br><br>**Escenario 2: Registro por texto o voz**<br>Dado un paciente que prefiere registrar por voz o texto breve<br>Cuando ingresa su estado emocional por ese canal<br>Entonces el sistema almacena el registro con el canal correspondiente. |
+| RF-09 | Como paciente, quiero indicar los disparadores asociados a mi estado emocional, para que mi especialista identifique qué situaciones afectan mi bienestar. | Media | P1 | **Escenario 1: Registro con disparador asociado**<br>Dado un paciente que registra un estado emocional<br>Cuando indica uno o más disparadores asociados<br>Entonces el sistema guarda los disparadores junto con el registro emocional.<br><br>**Escenario 2: Registro sin disparador**<br>Dado un paciente que registra un estado emocional<br>Cuando no indica disparadores<br>Entonces el sistema guarda el registro sin disparadores asociados. |
+| RF-10 | Como paciente, quiero recibir un recurso de apoyo inmediato cuando el sistema detecte una posible situación de malestar, para sentirme acompañado entre sesiones. | Alta | P2, P3 | **Escenario 1: Recurso de apoyo ante posible malestar**<br>Dado un paciente que registra un estado emocional que sugiere malestar<br>Cuando el sistema detecta la situación<br>Entonces muestra un recurso de apoyo inmediato al paciente.<br><br>**Escenario 2: Sin recurso ante registro sin malestar**<br>Dado un paciente que registra un estado emocional sin indicios de malestar<br>Cuando el sistema procesa el registro<br>Entonces no muestra recursos de apoyo inmediato. |
+| RF-11 | Como paciente, quiero visualizar mis propios patrones de sueño, alimentación y estado de ánimo, para entender qué factores influyen en mi bienestar emocional. | Media | P2 | **Escenario 1: Visualización de patrones propios**<br>Dado un paciente con registros emocionales y hábitos suficientes<br>Cuando accede a la vista de patrones<br>Entonces visualiza la relación entre sueño, alimentación y estado de ánimo.<br><br>**Escenario 2: Datos insuficientes**<br>Dado un paciente con registros insuficientes<br>Cuando accede a la vista de patrones<br>Entonces el sistema indica que aún no hay datos suficientes para mostrar patrones. |
+| RF-12 | Como paciente, quiero completar desde la aplicación las tareas terapéuticas asignadas por mi especialista, para dar seguimiento a mi progreso. | Alta | E2, E4, P4 | **Escenario 1: Completar tarea asignada**<br>Dado un paciente con una tarea terapéutica asignada<br>Cuando marca la tarea como completada desde la aplicación<br>Entonces el sistema actualiza el estado de la tarea y notifica al especialista.<br><br>**Escenario 2: Tarea no asignada**<br>Dado un paciente que intenta acceder a una tarea que no le fue asignada<br>Cuando intenta completarla<br>Entonces el sistema rechaza la operación por falta de autorización. |
+| RF-13 | Como paciente, quiero recibir notificaciones no invasivas que me recuerden registrar mi estado emocional, para mantener la constancia sin sentirme presionado. | Media | P4 | **Escenario 1: Notificación en horario configurado**<br>Dado un paciente con recordatorios activos<br>Cuando llega el horario configurado<br>Entonces el sistema envía una notificación no invasiva para registrar el estado emocional.<br><br>**Escenario 2: Respeto al modo no molestar**<br>Dado un paciente con modo "no molestar" activo<br>Cuando llega el horario del recordatorio<br>Entonces el sistema no envía la notificación. |
+| RF-14 | Como paciente, quiero otorgar o revocar mi consentimiento sobre el uso de mis datos de salud mental, para mantener control sobre mi información sensible. | Alta | P2 | **Escenario 1: Otorgamiento de consentimiento**<br>Dado un paciente que accede a la sección de consentimiento<br>Cuando otorga su consentimiento sobre el uso de sus datos<br>Entonces el sistema registra la fecha y el alcance del consentimiento.<br><br>**Escenario 2: Revocación de consentimiento**<br>Dado un paciente con consentimiento otorgado<br>Cuando revoca su consentimiento<br>Entonces el sistema actualiza el estado y bloquea los usos no permitidos. |
+| RF-15 | Como paciente, quiero acceder a un historial de mis registros emocionales pasados, para visualizar mi progreso a lo largo del tiempo. | Media | P3, P4 | **Escenario 1: Historial cronológico**<br>Dado un paciente con registros emocionales previos<br>Cuando accede a su historial<br>Entonces visualiza sus registros ordenados cronológicamente.<br><br>**Escenario 2: Filtrado por fecha**<br>Dado un paciente con historial de registros<br>Cuando aplica un filtro por rango de fechas<br>Entonces el sistema muestra solo los registros del período seleccionado. |
 
-| ID | Historia de usuario | Criterios de aceptación en Gherkin | Trazabilidad |
-|---|---|---|---|
-| UH-DAT-01 | Como capa de datos, quiero persistir y validar documentos de `pacientes` para conservar la información base del paciente. | **Escenario 1: Alta válida de paciente**<br>Dado un paciente con `id_paciente`, `id_usuario`, `nombres`, `apellidos`, `correo_electronico` y `estado_cuenta`<br>Cuando se inserta en la colección `pacientes`<br>Entonces se genera un `_id` de tipo ObjectId<br>Y el documento se guarda con los campos requeridos.<br><br>**Escenario 2: Paciente sin campo obligatorio**<br>Dado un paciente sin `correo_electronico`<br>Cuando se intenta insertar en `pacientes`<br>Entonces la validación rechaza la operación con error. | Colección `pacientes`; campos `required`; `_id` ObjectId. |
-| UH-DAT-02 | Como capa de datos, quiero registrar emociones con intensidad, canal y fecha para almacenar los registros emocionales del paciente. | **Escenario 1: Registro emocional válido**<br>Dado un registro con `id_registro`, `id_paciente`, `emocion` embebida con `id_emocion` y `nombre_emocion`, `intensidad` entre 1 y 10, `canal_registro` y `fecha_hora_registro`<br>Cuando se inserta en `registros_emocionales`<br>Entonces el documento se guarda correctamente.<br><br>**Escenario 2: Intensidad fuera de rango**<br>Dado un registro emocional con `intensidad` igual a 11<br>Cuando se intenta insertar en `registros_emocionales`<br>Entonces la validación rechaza la operación por rango inválido. | Colección `registros_emocionales`; campo `intensidad` mínimo 1 y máximo 10; documento embebido `emocion`. |
-| UH-DAT-03 | Como capa de datos, quiero registrar hábitos diarios del paciente para almacenar sueño, comidas y actividad física. | **Escenario 1: Hábito diario válido**<br>Dado un hábito con `id_habito`, `id_paciente`, `fecha_habito`, `horas_sueno` entre 0 y 24, `calidad_sueno` entre 1 y 5 y `minutos_actividad_fisica` entre 0 y 1440<br>Cuando se inserta en `habitos_diarios`<br>Entonces el documento se guarda correctamente.<br><br>**Escenario 2: Horas de sueño inválidas**<br>Dado un hábito con `horas_sueno` igual a 25<br>Cuando se intenta insertar en `habitos_diarios`<br>Entonces la validación rechaza la operación por rango inválido. | Colección `habitos_diarios`; rangos de `horas_sueno`, `calidad_sueno`, `comidas_realizadas`, `minutos_actividad_fisica`. |
-| UH-DAT-04 | Como capa de datos, quiero almacenar planes terapéuticos con objetivos y avances embebidos para conservar la evolución del paciente. | **Escenario 1: Plan con objetivos y avances válido**<br>Dado un plan con `id_plan`, `id_vinculo`, `id_paciente`, `fecha_inicio`, `estado_plan` y un arreglo `objetivos` con `id_objetivo`, `titulo`, `estado_objetivo` y `avances`<br>Cuando se inserta en `planes_terapeuticos`<br>Entonces el documento se guarda con sus documentos embebidos y arreglos.<br><br>**Escenario 2: Porcentaje de avance inválido**<br>Dado un avance con `porcentaje_avance` igual a 101<br>Cuando se intenta insertar en `planes_terapeuticos`<br>Entonces la validación rechaza la operación por rango inválido. | Colección `planes_terapeuticos`; documentos embebidos `objetivo` y `avance`; rango 0 a 100 en `porcentaje_avance`. |
-| UH-DAT-05 | Como capa de datos, quiero validar que los registros hijos referencien un paciente existente para mantener integridad referencial lógica. | **Escenario 1: Registro hijo con paciente existente**<br>Dado un paciente existente con `id_paciente` 100<br>Cuando se inserta un registro en `registros_emocionales`, `habitos_diarios` o `planes_terapeuticos` con `id_paciente` 100<br>Entonces la operación se acepta.<br><br>**Escenario 2: Registro hijo huérfano**<br>Dado que no existe un paciente con `id_paciente` 999<br>Cuando se inserta un registro hijo con `id_paciente` 999<br>Entonces la capa de aplicación rechaza la operación por integridad referencial. | Relaciones `registros_emocionales.id_paciente`, `habitos_diarios.id_paciente` y `planes_terapeuticos.id_paciente` hacia `pacientes.id_paciente`. |
-| UH-DAT-06 | Como capa de datos, quiero aplicar validación de esquema y campos obligatorios para evitar documentos incompletos. | **Escenario 1: Documento inválido rechazado**<br>Dado un documento de `habitos_diarios` sin `fecha_habito`<br>Cuando se intenta insertar<br>Entonces la validación rechaza la operación con error.<br><br>**Escenario 2: Campos opcionales omitidos aceptados**<br>Dado un documento de `pacientes` válido que omite `telefono`, `fecha_nacimiento`, `sexo`, `distrito`, `sistema_operativo` y `condicion_principal`<br>Cuando se inserta en `pacientes`<br>Entonces el documento se guarda correctamente. | `validationLevel: Moderate`; `validationAction: Error`; campos `required` del modelo. |
-| UH-DAT-07 | Como capa de datos, quiero mantener máximo dos registros recientes en `pacientes.registros_recientes` para aplicar el patrón Subset. | **Escenario 1: Recorte a dos registros recientes**<br>Dado un paciente con dos elementos en `registros_recientes`<br>Cuando se agrega un nuevo registro reciente<br>Entonces el arreglo queda con máximo 2 elementos<br>Y se conservan los registros más recientes.<br><br>**Escenario 2: Arreglo con más de dos elementos rechazado**<br>Dado un documento de paciente con tres elementos en `registros_recientes`<br>Cuando se intenta insertar directamente en `pacientes`<br>Entonces la validación rechaza la operación por `maxItems: 2`. | `pacientes.registros_recientes`; `maxItems: 2`; patrón Subset. |
-| UH-DAT-08 | Como capa de datos, quiero validar documentos embebidos y arreglos para asegurar la estructura de emociones, disparadores, objetivos y avances. | **Escenario 1: Documento embebido completo**<br>Dado un registro emocional con `emocion.id_emocion` y `emocion.nombre_emocion`<br>Cuando se inserta en `registros_emocionales`<br>Entonces el documento embebido `emocion` se guarda correctamente.<br><br>**Escenario 2: Documento embebido incompleto**<br>Dado un registro emocional con `emocion` sin `nombre_emocion`<br>Cuando se intenta insertar<br>Entonces la validación rechaza la operación. | Documentos embebidos `emocion`, `disparador`, `objetivo`, `avance`; arreglos `disparadores`, `objetivos`, `avances`. |
-| UH-DAT-09 | Como capa de datos, quiero asegurar los índices base `_id_` para permitir consultas eficientes por identificador. | **Escenario 1: Índice `_id_` existente**<br>Dada cada colección `pacientes`, `registros_emocionales`, `habitos_diarios` y `planes_terapeuticos`<br>Cuando se revisan sus índices<br>Entonces existe el índice `_id_` en orden ascendente.<br><br>**Escenario 2: Consulta por `_id`**<br>Dado un documento existente con un `_id` conocido<br>Cuando se consulta por `_id`<br>Entonces la consulta utiliza el índice `_id_`. | Índices `_id_` definidos en las cuatro colecciones. |
-| UH-DAT-10 | Como capa de datos, quiero conservar los identificadores heredados de SQL Server para mantener trazabilidad durante la migración. | **Escenario 1: Conservación de `id_paciente`**<br>Dado un paciente migrado desde SQL Server con `id_paciente` 100<br>Cuando se inserta en MongoDB<br>Entonces el documento conserva `id_paciente` 100.<br><br>**Escenario 2: Referencia consistente en hijos**<br>Dado un paciente migrado con `id_paciente` 100<br>Cuando se migran sus registros emocionales, hábitos y planes<br>Entonces los documentos hijos conservan `id_paciente` 100 como referencia. | Campos `id_paciente`, `id_registro`, `id_habito`, `id_plan`, `id_objetivo`, `id_avance`, `id_emocion`, `id_disparador`. |
+## 4. Requisitos transversales y de sistema
 
-## 5. Criterios transversales de aceptación
+| ID | Historia de usuario | Prioridad | Evidencia | Criterios de aceptación en Gherkin |
+|---|---|---|---|---|
+| RF-16 | Como sistema, quiero analizar periódicamente los registros emocionales y los hábitos diarios de cada paciente, para generar un puntaje de riesgo y un resumen clínico para el especialista. | Alta | E2, E3, E4 | **Escenario 1: Generación de puntaje y resumen**<br>Dado un paciente con registros emocionales y hábitos suficientes<br>Cuando el sistema ejecuta el análisis periódico<br>Entonces genera un puntaje de riesgo y un resumen clínico disponible para el especialista.<br><br>**Escenario 2: Datos insuficientes para el análisis**<br>Dado un paciente sin registros suficientes<br>Cuando el sistema ejecuta el análisis periódico<br>Entonces no genera puntaje de riesgo y lo reporta como dato no disponible. |
+| RF-17 | Como paciente y como especialista, quiero que toda la información compartida entre ambos esté protegida bajo altos estándares de confidencialidad, para proteger mi privacidad y la de mis datos clínicos. | Alta | P2, E4 | **Escenario 1: Acceso autorizado a información clínica**<br>Dado un especialista vinculado a un paciente<br>Cuando accede a la información clínica del paciente<br>Entonces el sistema permite el acceso y registra la auditoría correspondiente.<br><br>**Escenario 2: Acceso no autorizado**<br>Dado un usuario sin vínculo terapéutico con el paciente<br>Cuando intenta acceder a la información clínica<br>Entonces el sistema deniega el acceso y registra el intento. |
+| RF-18 | Como sistema, quiero registrar el vínculo terapéutico entre un paciente y un especialista, con su fecha de inicio y de fin, para mantener la trazabilidad del seguimiento clínico. | Media | E3 | **Escenario 1: Registro del vínculo terapéutico**<br>Dado un especialista y un paciente<br>Cuando se establece el vínculo terapéutico<br>Entonces el sistema registra la fecha de inicio y deja la fecha de fin vacía hasta su cierre.<br><br>**Escenario 2: Cierre del vínculo terapéutico**<br>Dado un vínculo terapéutico activo<br>Cuando se cierra el vínculo<br>Entonces el sistema registra la fecha de fin y conserva el historial del vínculo. |
 
-- Todas las fechas deben almacenarse como tipo `date` de MongoDB.
-- Los campos `integer32` deben almacenarse como enteros de 32 bits.
-- Los campos `double` deben almacenarse como números decimales.
-- Los documentos con campos requeridos ausentes deben ser rechazados por la validación configurada.
-- Los valores fuera de `minimum` y `maximum` deben ser rechazados.
-- Los arreglos con `maxItems` deben respetar el límite definido.
-- La integridad referencial hacia `pacientes.id_paciente` debe validarse en la capa de aplicación/API.
-- Los documentos adicionales no definidos en el esquema se permiten mientras `additionalProperties` sea `true`.
+## 5. Resumen de prioridades
 
-## 6. Brechas y decisiones pendientes
+| Prioridad | Requisitos |
+|---|---|
+| Alta | RF-01, RF-02, RF-07, RF-08, RF-10, RF-12, RF-14, RF-16, RF-17 |
+| Media | RF-03, RF-04, RF-05, RF-06, RF-09, RF-11, RF-13, RF-15, RF-18 |
 
-1. El modelo no define índices únicos para `id_paciente`, `id_registro`, `id_habito`, `id_plan`, `id_objetivo` ni `id_avance`; se debe confirmar si requieren unicidad.
-2. El modelo no define catálogos ni enumeraciones para `sexo`, `estado_cuenta`, `canal_registro`, `estado_plan`, `estado_objetivo` o `categoria`; se recomienda validarlos en la capa de aplicación.
-3. MongoDB no valida claves foráneas de forma nativa; la integridad referencial debe implementarse en API/servicio o mediante transacciones.
-4. El modelo solo define índices `_id_`; si existen consultas frecuentes por `id_paciente` o rangos de fechas, se deben evaluar índices secundarios.
-5. `additionalProperties: true` permite campos no modelados; si se requiere un esquema cerrado, debe cambiarse a `false` y actualizar los criterios de aceptación.
-6. `validationLevel: Moderate` no corrige documentos previamente inválidos; se debe definir un proceso de saneamiento si existen datos heredados inconsistentes.
+## 6. Trazabilidad con entrevistas
+
+| Requisito | Evidencia |
+|---|---|
+| RF-01 | E1, E4 |
+| RF-02 | E2, E3, E4 |
+| RF-03 | E2, E4 |
+| RF-04 | E3 |
+| RF-05 | E3 |
+| RF-06 | E1 |
+| RF-07 | E1 |
+| RF-08 | P1, P4 |
+| RF-09 | P1 |
+| RF-10 | P2, P3 |
+| RF-11 | P2 |
+| RF-12 | E2, E4, P4 |
+| RF-13 | P4 |
+| RF-14 | P2 |
+| RF-15 | P3, P4 |
+| RF-16 | E2, E3, E4 |
+| RF-17 | P2, E4 |
+| RF-18 | E3 |
+
+## 7. Observaciones
+
+- Los requisitos RF-02, RF-07, RF-14, RF-16 y RF-17 son de prioridad alta por su impacto en seguridad clínica, confidencialidad y adopción por parte del especialista.
+- RF-07 responde a la condición del especialista E1 de que la IA no reemplace su criterio clínico.
+- RF-14 responde a la preocupación de privacidad manifestada por el paciente P2.
+- RF-08 responde a la preferencia de registro rápido (selección, texto, voz) de P1 y P4.
+- La detección de patrones de riesgo (RF-02, RF-16) sustenta la propuesta de valor de monitoreo proactivo de SERENA.
