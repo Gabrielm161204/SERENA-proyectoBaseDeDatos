@@ -78,6 +78,28 @@ db.createCollection("registros_emocionales", {
     "validationAction": "warn"
 });
 
+db.registros_emocionales.createIndex({
+    "paciente.id_paciente": 1
+},
+{
+    "name": "idx_registro_paciente"
+});
+
+db.registros_emocionales.createIndex({
+    "id_registro": 1
+},
+{
+    "name": "idx_registro_id",
+    "unique": true
+});
+
+db.registros_emocionales.createIndex({
+    "fecha_hora_registro": -1
+},
+{
+    "name": "idx_registro_fecha"
+});
+
 
 
 
@@ -119,6 +141,20 @@ db.createCollection("auditoria_acceso", {
     },
     "validationLevel": "off",
     "validationAction": "warn"
+});
+
+db.auditoria_acceso.createIndex({
+    "id_usuario": 1
+},
+{
+    "name": "idx_auditoria_usuario"
+});
+
+db.auditoria_acceso.createIndex({
+    "fecha_hora": -1
+},
+{
+    "name": "idx_auditoria_fecha"
 });
 
 
@@ -165,6 +201,21 @@ db.createCollection("notificaciones", {
     },
     "validationLevel": "off",
     "validationAction": "warn"
+});
+
+db.notificaciones.createIndex({
+    "id_usuario": 1,
+    "leida": 1
+},
+{
+    "name": "idx_notificacion_usuario_leida"
+});
+
+db.notificaciones.createIndex({
+    "fecha_envio": -1
+},
+{
+    "name": "idx_notificacion_fecha"
 });
 
 // 2. CARGA DE DATOS
