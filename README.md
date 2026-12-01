@@ -21,8 +21,8 @@ checklist
 
 Documento de requisitos funcionales de **SERENA**, elaborado a partir del análisis de entrevistas a los dos segmentos objetivo:
 
-- **Segmento 1: Especialistas en salud mental** (E1–E4: Mariana Espinoza, Rosario Perez, Marta Flores, Valeria Garcia).
-- **Segmento 2: Pacientes en tratamiento terapéutico** (P1–P4: Marco Estrada, Fabricio Morales, Andrea Cueva, Piero Sanchez).
+- **Segmento 1: Especialistas en salud mental** 
+- **Segmento 2: Pacientes en tratamiento terapéutico**
 
 Hallazgos que sustentan los requisitos:
 
