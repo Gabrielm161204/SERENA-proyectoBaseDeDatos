@@ -247,8 +247,6 @@ db.registros_emocionales.createIndex({
 });
 
 
-
-
 db.createCollection("planes_terapeuticos", {
     "capped": false,
     "validator": {
