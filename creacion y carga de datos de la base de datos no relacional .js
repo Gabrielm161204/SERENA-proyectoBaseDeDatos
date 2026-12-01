@@ -352,9 +352,10 @@ db.planes_terapeuticos.createIndex({
 
 
 use("SERENA");
-// ═══════════════════════════════════════════════════════
-// 1. PACIENTES (5 documentos, derivados de paciente + usuario)
-// ═══════════════════════════════════════════════════════
+
+// Carga de datos SERENA - Datos ficticios
+
+// 1. PACIENTES
 db.pacientes.insertMany([
   {
     id_paciente: NumberInt(1),
@@ -448,9 +449,8 @@ db.pacientes.insertMany([
   }
 ]);
 
-// ═══════════════════════════════════════════════════════
-// 2. REGISTROS_EMOCIONALES (17 documentos, con emocion y disparadores embebidos)
-// ═══════════════════════════════════════════════════════
+
+// 2. REGISTROS_EMOCIONALES
 db.registros_emocionales.insertMany([
   { id_registro: NumberInt(1), id_paciente: NumberInt(1),
     emocion: { id_emocion: NumberInt(3), nombre_emocion: "Ansiedad", categoria: "Negativa" },
@@ -556,9 +556,8 @@ db.registros_emocionales.insertMany([
     disparadores: [] }
 ]);
 
-// ═══════════════════════════════════════════════════════
-// 3. HABITOS_DIARIOS (13 documentos)
-// ═══════════════════════════════════════════════════════
+
+// 3. HABITOS_DIARIOS
 db.habitos_diarios.insertMany([
   { id_habito: NumberInt(1),  id_paciente: NumberInt(1), fecha_habito: new Date("2026-11-20"), horas_sueno: 6.50, calidad_sueno: NumberInt(3), comidas_realizadas: NumberInt(3), minutos_actividad_fisica: NumberInt(20) },
   { id_habito: NumberInt(2),  id_paciente: NumberInt(1), fecha_habito: new Date("2026-11-21"), horas_sueno: 7.00, calidad_sueno: NumberInt(4), comidas_realizadas: NumberInt(3), minutos_actividad_fisica: NumberInt(30) },
@@ -575,9 +574,8 @@ db.habitos_diarios.insertMany([
   { id_habito: NumberInt(13), id_paciente: NumberInt(5), fecha_habito: new Date("2026-11-26"), horas_sueno: 8.00, calidad_sueno: NumberInt(5), comidas_realizadas: NumberInt(3), minutos_actividad_fisica: NumberInt(30) }
 ]);
 
-// ═══════════════════════════════════════════════════════
-// 4. PLANES_TERAPEUTICOS (6 documentos con objetivos y avances embebidos)
-// ═══════════════════════════════════════════════════════
+
+// 4. PLANES_TERAPEUTICOS
 db.planes_terapeuticos.insertMany([
   { id_plan: NumberInt(1), id_vinculo: NumberInt(1), id_paciente: NumberInt(1),
     fecha_inicio: new Date("2026-11-02"), descripcion: "Plan de seguimiento de estres y registro emocional",
