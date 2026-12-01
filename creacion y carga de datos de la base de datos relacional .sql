@@ -416,6 +416,53 @@ CREATE TABLE auditoria_acceso (
 GO
 
 
+USE SERENA;
+GO
+
+-- ─── TIER 1: Críticos ───
+
+-- 1. Q09 (subconsulta correlacionada O(n²) → O(n log n))
+CREATE NONCLUSTERED INDEX IX_registro_paciente_intensidad
+  ON registro_emocional (id_paciente ASC, intensidad ASC);
+
+-- 2. Q04, Q06 (filtro estado + orden fecha)
+CREATE NONCLUSTERED INDEX IX_sesion_estado_fecha
+  ON sesion_terapeutica (estado_sesion ASC, fecha_hora_sesion DESC)
+  INCLUDE (id_vinculo, duracion_minutos, modalidad);
+
+-- 3. Q04, Q06, Q10, Q11 (JOIN más transitado)
+CREATE NONCLUSTERED INDEX IX_vinculo_paciente
+  ON vinculo_terapeutico (id_paciente ASC)
+  INCLUDE (id_especialista, estado_vinculo);
+
+-- 4. Q08 (AVG sueño por paciente)
+CREATE NONCLUSTERED INDEX IX_habito_paciente
+  ON habito_diario (id_paciente ASC)
+  INCLUDE (horas_sueno);
+
+-- 5. Q12 (AVG avance por objetivo)
+CREATE NONCLUSTERED INDEX IX_avance_objetivo
+  ON avance_objetivo (id_objetivo ASC)
+  INCLUDE (porcentaje_avance);
+
+-- 6. Q15 (COUNT uso por recurso)
+CREATE NONCLUSTERED INDEX IX_uso_recurso_recurso
+  ON uso_recurso (id_recurso ASC);
+
+-- ─── TIER 2: Alto impacto ───
+
+-- 7. Q05, Q10 (JOIN inverso por especialista)
+CREATE NONCLUSTERED INDEX IX_vinculo_especialista
+  ON vinculo_terapeutico (id_especialista ASC)
+  INCLUDE (id_paciente, estado_vinculo);
+
+-- 8. Q14 (filtro estado + orden fecha)
+CREATE NONCLUSTERED INDEX IX_alerta_estado_fecha
+  ON alerta_riesgo (estado_alerta ASC, fecha_generacion DESC)
+  INCLUDE (id_analisis, id_especialista, tipo_alerta);
+GO
+
+
 -- SERENA - CARGA DE DATOS DE PRUEBA SQL (TEORIA DML - UPC)
 -- Archivo: 02_CARGA_DATOS_SERENA_Teoria_UPC.sql
 -- Datos 100% ficticios y solo para fines academicos.
