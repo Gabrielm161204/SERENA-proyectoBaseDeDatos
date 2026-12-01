@@ -107,3 +107,134 @@ Los requisitos se expresan como User Stories bajo el formato **"Como \<actor\>, 
 - RF-14 responde a la preocupación de privacidad manifestada por el paciente P2.
 - RF-08 responde a la preferencia de registro rápido (selección, texto, voz) de P1 y P4.
 - La detección de patrones de riesgo (RF-02, RF-16) sustenta la propuesta de valor de monitoreo proactivo de SERENA.
+
+
+# SERENA - Proyecto de Base de Datos (Relacional y No Relacional)
+
+Link del informe:
+*(Aquí va el link de tu informe en Word/PDF)*
+
+## Checklist del Proyecto
+- [x] Diagrama lógico (modelo lógico) que consta de 30 entidades.
+- [x] Modelo físico relacional (SQL Server): consta de 30 tablas con sus respectivos PK, FK y CHECK.
+- [x] Modelo físico documental (MongoDB): consta de 4 colecciones.
+- [x] DDL (Creación) y DML (Carga de datos) implementados para ambos motores.
+- [x] Scripts de consultas SQL y NoSQL finalizados.
+- [x] Implementación de 8 índices en SQL Server y 11 índices en MongoDB.
+- [ ] Actualizar informe final con los scripts definitivos.
+
+---
+
+## 1. Estructura de la Base de Datos
+
+### 1.1. Modelo Relacional (SQL Server)
+El modelo relacional se compone de **30 tablas** organizadas para garantizar la integridad y normalización (3FN):
+1. `rol`
+2. `usuario`
+3. `paciente`
+4. `especialista`
+5. `vinculo_terapeutico`
+6. `sesion_terapeutica`
+7. `emocion`
+8. `registro_emocional`
+9. `disparador`
+10. `registro_disparador`
+11. `habito_diario`
+12. `tarea_terapeutica`
+13. `analisis_ia`
+14. `alerta_riesgo`
+15. `notificacion`
+16. `recurso_apoyo`
+17. `recomendacion_recurso`
+18. `consentimiento_datos`
+19. `plan_terapeutico`
+20. `objetivo_terapeutico`
+21. `contacto_emergencia`
+22. `plan_seguridad`
+23. `evento_crisis`
+24. `intervencion_alerta`
+25. `evaluacion_clinica`
+26. `avance_objetivo`
+27. `ejecucion_tarea`
+28. `uso_recurso`
+29. `preferencia_notificacion`
+30. `auditoria_acceso`
+
+### 1.2. Modelo Documental (MongoDB)
+El modelo NoSQL utiliza **4 colecciones** diseñadas aplicando los patrones Embedded Document, Subset y Extended Reference:
+1. `pacientes` (Aplica patrón Subset en `registros_recientes`).
+2. `registros_emocionales` (Embebe `emocion` y `disparadores`).
+3. `habitos_diarios` (Documentos diarios con campos opcionales).
+4. `planes_terapeuticos` (Embebe `objetivos` y `avances` anidados).
+
+---
+
+# 🤖 INSTRUCCIONES PARA LA IA (Prompt de Comentado)
+
+**Atención IA:** A continuación, se presenta un diccionario con el propósito de cada consulta. Tu tarea es leer los archivos `consultas_sql.sql` y `consultas_nosql.js`, y **agregar un bloque de comentarios antes de cada consulta** utilizando el formato especificado.
+
+**Formato requerido para SQL (`--`):**
+```sql
+-- =====================================================================
+-- CONSULTA [Número]: [Título de la consulta]
+-- Descripción: [Qué hace la consulta y qué datos busca]
+-- Requisito Asociado: [UH/RF correspondiente]
+-- =====================================================================
+
+// =====================================================================
+// CONSULTA [Número]: [Título de la consulta]
+// Descripción: [Qué hace la consulta y qué datos busca]
+// Requisito Asociado: [UH/RF correspondiente]
+// =====================================================================
+
+Diccionario de Consultas SQL (15)
+CONSULTA 01: Lista de usuarios con su rol y estado. Busca unir las tablas usuario y rol para ver qué rol tiene cada usuario y si está activo. (UH: RF-04)
+
+CONSULTA 02: Roles que tienen por lo menos dos usuarios. Busca agrupar por rol y contar cuántos usuarios hay, filtrando solo los que tienen 2 o más. (UH: Administración)
+
+CONSULTA 03: Usuarios activos con algún consentimiento no revocado. Busca encontrar usuarios que tengan cuenta activa y que su consentimiento en la tabla consentimiento_datos no tenga fecha de revocación. (UH: RF-14)
+
+CONSULTA 04: Sesiones realizadas con paciente y especialista. Busca unir las tablas de sesiones, vínculos, pacientes, especialistas y usuarios para mostrar el nombre del paciente y del especialista en cada sesión. (UH: RF-18)
+
+CONSULTA 05: Especialistas con al menos dos sesiones realizadas. Busca contar las sesiones realizadas agrupadas por especialista, mostrando solo los que tienen 2 o más. (UH: RF-01)
+
+CONSULTA 06: Sesiones programadas desde el 27 de noviembre de 2026. Busca filtrar las sesiones con estado 'Programada' que ocurran a partir de la fecha indicada. (UH: RF-18)
+
+CONSULTA 07: Registros con intensidad emocional alta (>= 7). Busca mostrar los registros emocionales del paciente junto con su emoción, filtrando solo los que tienen intensidad 7 o mayor. (UH: RF-02)
+
+CONSULTA 08: Pacientes con promedio de sueño menor de siete horas. Busca calcular el promedio de horas de sueño por paciente y filtrar solo los que duermen menos de 7 horas en promedio. (UH: RF-11)
+
+CONSULTA 09: Registros cuya intensidad supera el promedio de su paciente. Busca usar una subconsulta para comparar cada registro con el promedio de intensidad del paciente al que pertenece. (UH: RF-16)
+
+CONSULTA 10: Planes terapéuticos activos con paciente y especialista. Busca mostrar el plan, junto al nombre del paciente y especialista, filtrando por estado 'Activo'. (UH: RF-03)
+
+CONSULTA 11: Tareas pendientes o en progreso, ordenadas por fecha límite. Busca listar las tareas con estado 'Pendiente' o 'En progreso' para saber qué falta hacer, ordenado por urgencia. (UH: RF-12)
+
+CONSULTA 12: Objetivos con seguimiento cuyo avance promedio es menor al 100%. Busca calcular el porcentaje promedio de avance de los objetivos y mostrar los que aún no llegan al 100%. (UH: RF-03)
+
+CONSULTA 13: Análisis IA con puntaje mayor que el promedio global. Busca comparar el puntaje de riesgo de cada análisis contra un promedio general de todos los análisis. (UH: RF-16)
+
+CONSULTA 14: Alertas pendientes o en seguimiento y especialista asignado. Busca listar las alertas activas y mostrar qué especialista está a cargo de atenderlas. (UH: RF-02)
+
+CONSULTA 15: Recursos de apoyo utilizados por lo menos dos veces. Busca contar cuántas veces se ha usado cada recurso de la tabla uso_recurso y filtrar los más populares. (UH: RF-10)
+
+Diccionario de Consultas NoSQL (10)
+CONSULTA 01: Panel: últimos 5 registros del paciente 1. Busca los documentos de un paciente específico, ordenados por fecha descendente y limitando a 5, para mostrar en el panel del especialista. (UH: RF-01)
+
+CONSULTA 02: Hábitos del paciente 1 en noviembre 2026. Busca los hábitos de un paciente filtrando por un rango de fechas ($gte y $lt) y ordenándolos. (UH: RF-11)
+
+CONSULTA 03: Planes activos del paciente 1. Busca los planes de un paciente filtrando por estado_plan: "Activo". (UH: RF-03)
+
+CONSULTA 04: Registros con emoción "Ansiedad". Busca documentos consultando un subdocumento (emocion.nombre_emocion) para hacer reportes por tipo de emoción. (UH: RF-16)
+
+CONSULTA 05: Registros con disparador "Examenes". Busca dentro de un arreglo (disparadores.nombre_disparador) para contar y listar cuántas veces afecta ese disparador. (UH: RF-09)
+
+CONSULTA 06: Búsqueda de pacientes por apellido. Busca pacientes usando el operador $in para buscar en una lista de apellidos específicos. (UH: RF-04)
+
+CONSULTA 07: Promedio de sueño por paciente < 7h. Busca usar el Aggregation Framework ($group, $avg, $match) para calcular el promedio de sueño y filtrar a los que duermen poco. (UH: RF-11)
+
+CONSULTA 08: Registros con intensidad >= 7. Busca registros emocionales usando el operador $gte para encontrar intensidades altas. (UH: RF-02)
+
+CONSULTA 09: Conteo de registros por canal. Busca agrupar los registros por el campo canal_registro (Texto, Audio, Formulario) y contar cuántos hay de cada uno. (UH: RF-08)
+
+CONSULTA 10: Pacientes activos con condición registrada. Busca pacientes usando el operador $and para combinar que estén activos y que su condición principal no sea nula. (UH: RF-04)

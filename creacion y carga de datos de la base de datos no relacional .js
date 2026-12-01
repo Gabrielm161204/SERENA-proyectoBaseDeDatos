@@ -66,7 +66,8 @@ db.createCollection("pacientes", {
                             }
                         },
                         "additionalProperties": false
-                    }
+                    },
+                    "maxItems": 2
                 }
             },
             "additionalProperties": false
@@ -145,12 +146,12 @@ db.habitos_diarios.createIndex({
 
 
 
-db.createCollection("registro_emociones", {
+db.createCollection("registros_emocionales", {
     "capped": false,
     "validator": {
         "$jsonSchema": {
             "bsonType": "object",
-            "title": "registro_emociones",
+            "title": "registros_emocionales",
             "properties": {
                 "_id": {
                     "bsonType": "objectId"
@@ -215,7 +216,7 @@ db.createCollection("registro_emociones", {
     "validationAction": "warn"
 });
 
-db.registro_emociones.createIndex({
+db.registros_emocionales.createIndex({
     "id_registro": 1
 },
 {
@@ -223,7 +224,7 @@ db.registro_emociones.createIndex({
     "unique": true
 });
 
-db.registro_emociones.createIndex({
+db.registros_emocionales.createIndex({
     "id_paciente": 1,
     "fecha_hora_registro": -1
 },
@@ -231,14 +232,14 @@ db.registro_emociones.createIndex({
     "name": "idx_reg_paciente_fecha"
 });
 
-db.registro_emociones.createIndex({
+db.registros_emocionales.createIndex({
     "emocion.nombre_emocion": 1
 },
 {
     "name": "idx_reg_emocion"
 });
 
-db.registro_emociones.createIndex({
+db.registros_emocionales.createIndex({
     "disparadores.nombre_disparador": 1
 },
 {
@@ -352,7 +353,6 @@ db.planes_terapeuticos.createIndex({
 
 
 
-
 use("SERENA");
 // ═══════════════════════════════════════════════════════
 // 1. PACIENTES (5 documentos, derivados de paciente + usuario)
@@ -459,83 +459,103 @@ db.registros_emocionales.insertMany([
     intensidad: NumberInt(7), nota_texto: "Preocupacion por evaluaciones de clase",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-07T19:20:00Z"),
     disparadores: [{ id_disparador: NumberInt(1), nombre_disparador: "Examenes" }] },
+    
   { id_registro: NumberInt(2), id_paciente: NumberInt(1),
     emocion: { id_emocion: NumberInt(5), nombre_emocion: "Frustracion", categoria: "Negativa" },
     intensidad: NumberInt(6), nota_texto: "Dificultad para organizar actividades",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-10T21:00:00Z"),
     disparadores: [{ id_disparador: NumberInt(1), nombre_disparador: "Examenes" }] },
+    
   { id_registro: NumberInt(3), id_paciente: NumberInt(1),
     emocion: { id_emocion: NumberInt(4), nombre_emocion: "Calma", categoria: "Positiva" },
     intensidad: NumberInt(4), nota_texto: "Me senti mas tranquilo despues de descansar",
-    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-15T18:40:00Z"), disparadores: [] },
+    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-15T18:40:00Z"), 
+    disparadores: [] },
+    
   { id_registro: NumberInt(4), id_paciente: NumberInt(1),
     emocion: { id_emocion: NumberInt(3), nombre_emocion: "Ansiedad", categoria: "Negativa" },
     intensidad: NumberInt(8), nota_texto: "Tuve un dia de tension y pedi apoyo",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-22T20:15:00Z"),
     disparadores: [{ id_disparador: NumberInt(1), nombre_disparador: "Examenes" }] },
+    
   { id_registro: NumberInt(5), id_paciente: NumberInt(2),
     emocion: { id_emocion: NumberInt(6), nombre_emocion: "Miedo", categoria: "Negativa" },
     intensidad: NumberInt(6), nota_texto: "Inseguridad antes de una presentacion",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-09T08:05:00Z"),
     disparadores: [{ id_disparador: NumberInt(5), nombre_disparador: "Relaciones sociales" }] },
+    
   { id_registro: NumberInt(6), id_paciente: NumberInt(2),
     emocion: { id_emocion: NumberInt(7), nombre_emocion: "Esperanza", categoria: "Positiva" },
     intensidad: NumberInt(5), nota_texto: "Confianza al finalizar la actividad",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-16T20:05:00Z"),
     disparadores: [{ id_disparador: NumberInt(5), nombre_disparador: "Relaciones sociales" }] },
+    
   { id_registro: NumberInt(7), id_paciente: NumberInt(2),
     emocion: { id_emocion: NumberInt(1), nombre_emocion: "Alegria", categoria: "Positiva" },
     intensidad: NumberInt(7), nota_texto: "Disfrute la reunion con mis amistades",
-    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-24T19:00:00Z"), disparadores: [] },
+    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-24T19:00:00Z"), 
+    disparadores: [] },
+    
   { id_registro: NumberInt(8), id_paciente: NumberInt(3),
     emocion: { id_emocion: NumberInt(2), nombre_emocion: "Tristeza", categoria: "Negativa" },
     intensidad: NumberInt(5), nota_texto: "Me costo conciliar el sueno",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-12T07:40:00Z"),
     disparadores: [{ id_disparador: NumberInt(4), nombre_disparador: "Falta de descanso" }] },
+    
   { id_registro: NumberInt(9), id_paciente: NumberInt(3),
     emocion: { id_emocion: NumberInt(3), nombre_emocion: "Ansiedad", categoria: "Negativa" },
     intensidad: NumberInt(6), nota_texto: "Preocupacion por una semana ocupada",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-18T22:10:00Z"),
     disparadores: [{ id_disparador: NumberInt(4), nombre_disparador: "Falta de descanso" }] },
+    
   { id_registro: NumberInt(10), id_paciente: NumberInt(3),
     emocion: { id_emocion: NumberInt(4), nombre_emocion: "Calma", categoria: "Positiva" },
     intensidad: NumberInt(5), nota_texto: "Practique un ejercicio de respiracion",
     url_audio: "https://example.com/audio/registro10.mp3",
     canal_registro: "Audio", fecha_hora_registro: new Date("2026-11-23T21:20:00Z"),
     disparadores: [{ id_disparador: NumberInt(4), nombre_disparador: "Falta de descanso" }] },
+    
   { id_registro: NumberInt(11), id_paciente: NumberInt(4),
     emocion: { id_emocion: NumberInt(5), nombre_emocion: "Frustracion", categoria: "Negativa" },
     intensidad: NumberInt(7), nota_texto: "Muchos pendientes del trabajo",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-13T18:30:00Z"),
     disparadores: [{ id_disparador: NumberInt(2), nombre_disparador: "Carga laboral" }] },
+    
   { id_registro: NumberInt(12), id_paciente: NumberInt(4),
     emocion: { id_emocion: NumberInt(3), nombre_emocion: "Ansiedad", categoria: "Negativa" },
     intensidad: NumberInt(6), nota_texto: "Tension despues de una reunion",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-19T20:45:00Z"),
     disparadores: [{ id_disparador: NumberInt(2), nombre_disparador: "Carga laboral" }] },
+    
   { id_registro: NumberInt(13), id_paciente: NumberInt(4),
     emocion: { id_emocion: NumberInt(7), nombre_emocion: "Esperanza", categoria: "Positiva" },
     intensidad: NumberInt(5), nota_texto: "La organizacion semanal me ayudo",
-    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-26T19:20:00Z"), disparadores: [] },
+    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-26T19:20:00Z"), 
+    disparadores: [] },
+    
   { id_registro: NumberInt(14), id_paciente: NumberInt(5),
     emocion: { id_emocion: NumberInt(2), nombre_emocion: "Tristeza", categoria: "Negativa" },
     intensidad: NumberInt(6), nota_texto: "Hoy me senti desanimada",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-15T13:10:00Z"),
     disparadores: [{ id_disparador: NumberInt(3), nombre_disparador: "Conflictos familiares" }] },
+    
   { id_registro: NumberInt(15), id_paciente: NumberInt(5),
     emocion: { id_emocion: NumberInt(3), nombre_emocion: "Ansiedad", categoria: "Negativa" },
     intensidad: NumberInt(8), nota_texto: "Busque apoyo luego de una situacion dificil",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-21T17:30:00Z"),
     disparadores: [{ id_disparador: NumberInt(3), nombre_disparador: "Conflictos familiares" }] },
+    
   { id_registro: NumberInt(16), id_paciente: NumberInt(5),
     emocion: { id_emocion: NumberInt(4), nombre_emocion: "Calma", categoria: "Positiva" },
     intensidad: NumberInt(5), nota_texto: "Pude descansar y recuperar calma",
     canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-25T18:00:00Z"),
     disparadores: [{ id_disparador: NumberInt(4), nombre_disparador: "Falta de descanso" }] },
+    
   { id_registro: NumberInt(17), id_paciente: NumberInt(5),
     emocion: { id_emocion: NumberInt(1), nombre_emocion: "Alegria", categoria: "Positiva" },
     intensidad: NumberInt(6), nota_texto: "Tuve una experiencia positiva hoy",
-    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-26T21:00:00Z"), disparadores: [] }
+    canal_registro: "Texto", fecha_hora_registro: new Date("2026-11-26T21:00:00Z"), 
+    disparadores: [] }
 ]);
 
 // ═══════════════════════════════════════════════════════
