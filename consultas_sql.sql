@@ -4,7 +4,7 @@ GO
 -- =====================================================================
 -- CONSULTA 01
 -- Descripción: Obtiene el resumen de los pacientes que tiene asignados 
--- un especialista (ID 1) y cuándo fue su última sesión, para agilizar 
+-- un especialista y cuándo fue su última sesión, para agilizar 
 -- la recapitulación previa a la consulta.
 -- UH asociada: UH-01: Panel de resumen del paciente
 -- =====================================================================
@@ -29,7 +29,7 @@ GO
 -- =====================================================================
 -- CONSULTA 02
 -- Descripción: Muestra las alertas generadas por el sistema de IA que 
--- aún no han sido atendidas por el especialista logueado (ID 1), para 
+-- aún no han sido atendidas por el especialista logueado, para 
 -- que pueda intervenir oportunamente.
 -- UH asociada: UH-02: Alertas de riesgo temprano
 -- =====================================================================
@@ -45,8 +45,7 @@ FROM alerta_riesgo al
 INNER JOIN analisis_ia a ON al.id_analisis = a.id_analisis
 INNER JOIN paciente p ON a.id_paciente = p.id_paciente
 INNER JOIN usuario up ON p.id_usuario = up.id_usuario
-WHERE al.id_especialista = 1 
-  AND al.estado_alerta IN ('Pendiente', 'En seguimiento')
+WHERE al.id_especialista = 1 AND al.estado_alerta IN ('Pendiente', 'En seguimiento')
 ORDER BY a.nivel_riesgo DESC, al.fecha_generacion DESC;
 GO
 
@@ -140,7 +139,7 @@ FROM sesion_terapeutica s
 INNER JOIN vinculo_terapeutico v ON s.id_vinculo = v.id_vinculo
 INNER JOIN especialista e ON v.id_especialista = e.id_especialista
 INNER JOIN usuario ue ON e.id_usuario = ue.id_usuario
-WHERE v.id_paciente = 1 
+WHERE v.id_paciente = 1
   AND s.observaciones_clinicas IS NOT NULL
 ORDER BY s.fecha_hora_sesion DESC;
 GO
@@ -268,7 +267,7 @@ SELECT
     n.fecha_envio,
     n.tipo_notificacion
 FROM notificacion n
-WHERE n.id_usuario = 2 -- Simulando al usuario del paciente 1
+WHERE n.id_usuario = 2 
 ORDER BY n.fecha_envio DESC;
 GO
 
@@ -291,7 +290,7 @@ SELECT
 FROM usuario u
 INNER JOIN paciente p ON u.id_usuario = p.id_usuario
 INNER JOIN consentimiento_datos c ON u.id_usuario = c.id_usuario
-WHERE p.id_paciente = 2; 
+WHERE p.id_paciente = 1; 
 GO
 
 -- =====================================================================
@@ -334,7 +333,7 @@ SELECT
     a.id_analisis,
     u.nombres AS paciente,
     a.puntaje_riesgo,
-    dbo.fn_clasificar_riesgo(a.puntaje_riesgo) AS clasificacion -- ¡Aquí usas la función!
+    dbo.fn_clasificar_riesgo(a.puntaje_riesgo) AS clasificacion 
 FROM analisis_ia a
 INNER JOIN paciente p ON a.id_paciente = p.id_paciente
 INNER JOIN usuario u ON p.id_usuario = u.id_usuario;

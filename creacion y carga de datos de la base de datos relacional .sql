@@ -793,7 +793,7 @@ VALUES
     (5, 5, '2026-11-20 19:00:00', 12, 3),
     (5, 6, '2026-11-25 19:30:00', 10, 4);
 GO
-
+USE SERENA;
 -- 29. preferencia_notificacion (9 registros)
 INSERT INTO preferencia_notificacion (id_usuario, tipo_notificacion, canal, frecuencia, activo)
 VALUES
@@ -802,10 +802,10 @@ VALUES
     (3, 'Tarea', 'App', 'Semanal', 1),
     (4, 'Recordatorio', 'Correo', 'Semanal', 1),
     (5, 'Recurso', 'App', 'Semanal', 1),
-    (6, 'Recurso', 'App', 'Diaria', 1),
-    (7, 'Alerta', 'App', 'Inmediata', 1),
-    (8, 'Alerta', 'Correo', 'Inmediata', 1),
-    (9, 'Alerta', 'App', 'Inmediata', 1);
+    (6, 'Recurso', 'App', 'Diaria', 1);
+    --(7, 'Alerta', 'App', 'Inmediata', 1),
+    --(8, 'Alerta', 'Correo', 'Inmediata', 1).
+    --(9, 'Alerta', 'App', 'Inmediata', 1);
 GO
 
 -- 30. auditoria_acceso (12 registros)
@@ -825,4 +825,4 @@ VALUES
     (3, 'Inicio de sesion', 'usuario', '2026-11-26 23:00:00', 'Error');
 GO
 
-
+-- @sql-erd-layout: {"rol":{"x":616,"y":-123},"usuario":{"x":227,"y":-174},"paciente":{"x":820,"y":60},"especialista":{"x":-224,"y":123},"vinculo_terapeutico":{"x":315,"y":284},"sesion_terapeutica":{"x":820,"y":340},"emocion":{"x":60,"y":620},"registro_emocional":{"x":440,"y":620},"disparador":{"x":820,"y":620},"registro_disparador":{"x":60,"y":900},"habito_diario":{"x":440,"y":900},"tarea_terapeutica":{"x":856,"y":829},"analisis_ia":{"x":-359,"y":939},"alerta_riesgo":{"x":477,"y":1082},"notificacion":{"x":860,"y":1199},"recurso_apoyo":{"x":60,"y":1460},"recomendacion_recurso":{"x":440,"y":1460},"consentimiento_datos":{"x":820,"y":1460},"plan_terapeutico":{"x":60,"y":1740},"objetivo_terapeutico":{"x":440,"y":1740},"contacto_emergencia":{"x":820,"y":1740},"plan_seguridad":{"x":60,"y":2020},"evento_crisis":{"x":440,"y":2020},"intervencion_alerta":{"x":820,"y":2020},"evaluacion_clinica":{"x":-78,"y":2263},"avance_objetivo":{"x":440,"y":2300},"ejecucion_tarea":{"x":820,"y":2300},"uso_recurso":{"x":60,"y":2580},"preferencia_notificacion":{"x":-725,"y":-321},"auditoria_acceso":{"x":648,"y":2634}}
